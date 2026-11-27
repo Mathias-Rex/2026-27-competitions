@@ -51,6 +51,14 @@ function startCountdown(button, ms, onDone) {
         onDone?.();
     }, TICK_MS);
 }
+/**
+ * Általános button elem szöveggel és eseménykezelővel.
+ *
+ * @category buttons
+ * @menu Button
+ * @order 4
+ * @summary Általános button elem szöveggel és eseménykezelővel.
+ */
 function createButton(params) {
     const handleEvent = [];
     if (params.click) {
@@ -112,6 +120,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
 
+/**
+ * Input gomb a submit/reset mellett.
+ *
+ * @category buttons
+ * @menu Button input
+ * @order 1
+ * @summary Input gomb a submit/reset mellett.
+ */
 function createButtonInput(params) {
     // a felirat a value attribútum: lehet nyelvfüggő szöveg (tr() / függvény) is
     const base = (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.createInputElem)("input", { ...params, type: "button", value: undefined });
@@ -140,6 +156,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
 
+/**
+ * Reset gomb, form visszaállításhoz.
+ *
+ * @category buttons
+ * @menu Reset input
+ * @order 3
+ * @summary Reset gomb, form visszaállításhoz.
+ */
 function createResetInput(params) {
     // a felirat a value attribútum: lehet nyelvfüggő szöveg (tr() / függvény) is
     const base = (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.createInputElem)("input", { ...params, type: "reset", value: undefined });
@@ -168,6 +192,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
 
+/**
+ * Submit gomb, form-ok küldéséhez.
+ *
+ * @category buttons
+ * @menu Submit input
+ * @order 2
+ * @summary Submit gomb, form-ok küldéséhez.
+ */
 function createSubmitInput(params) {
     // a felirat a value attribútum: lehet nyelvfüggő szöveg (tr() / függvény) is
     const base = (0,_helpers__WEBPACK_IMPORTED_MODULE_1__.createInputElem)("input", { ...params, type: "submit", value: undefined });
@@ -219,6 +251,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Aszinkron betöltődő kép; új kódban a `createImage` az ajánlott.
+ *
+ * @group utils
+ */
 function asyncImage(params) {
     const attrs = {
         src: params.src,
@@ -469,6 +506,14 @@ function buildAccordionItem(item, multiple) {
         ],
     };
 }
+/**
+ * Összecsukható szekciók. A multiple: true opcióval egyszerre több szekció is nyitva lehet.
+ *
+ * @category interactive
+ * @menu Accordion
+ * @order 1
+ * @summary Összecsukható szekciók. A multiple: true opcióval egyszerre több szekció is nyitva lehet.
+ */
 function createAccordion(params) {
     const rootAttrs = { class: `accordion${params.class ? ` ${params.class}` : ""}` };
     if (params.id)
@@ -498,6 +543,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../i18n */ "./src/i18n.ts");
 
 
+/**
+ * Figyelmeztető üzenet típusonként: success, error, warning, info.
+ *
+ * @category feedback
+ * @menu Alert
+ * @order 1
+ * @summary Figyelmeztető üzenet típusonként: success, error, warning, info.
+ */
 function createAlert(params) {
     const children = [];
     if (params.title) {
@@ -544,6 +597,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Avatar monogrammal különböző méretben.
+ *
+ * @category content
+ * @menu Avatar
+ * @order 15
+ * @summary Avatar monogrammal különböző méretben.
+ */
 function createAvatar(params) {
     const children = [];
     if (params.src) {
@@ -584,6 +645,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Állapot jelző pici szöveggel.
+ *
+ * @category feedback
+ * @menu Badge
+ * @order 2
+ * @summary Állapot jelző pici szöveggel.
+ */
 function createBadge(params) {
     const rootAttrs = { class: `badge badge-${params.type || "neutral"}${params.class ? ` ${params.class}` : ""}` };
     if (params.id)
@@ -608,6 +677,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../i18n */ "./src/i18n.ts");
 
 
+/**
+ * Idézet szerzővel.
+ *
+ * @category content
+ * @menu Blockquote
+ * @order 5
+ * @summary Idézet szerzővel.
+ */
 function createBlockquote(params) {
     const children = [];
     children.push({ tag: "p", text: params.text, attrs: { class: "blockquote-text" } });
@@ -639,6 +716,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Morzsa menü a navigációs út vonatkozásában.
+ *
+ * @category navigation
+ * @menu Breadcrumb
+ * @order 2
+ * @summary Morzsa menü a navigációs út vonatkozásában.
+ */
 function createBreadcrumb(params) {
     const separator = params.separator || "/";
     const children = [];
@@ -700,6 +785,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Kártya komponens címmel, testtel és lábléccel.
+ *
+ * @category content
+ * @menu Card
+ * @order 1
+ * @summary Kártya komponens címmel, testtel és lábléccel.
+ */
 function createCard(params) {
     const children = [];
     if (params.title) {
@@ -792,6 +885,14 @@ function buildSlide(slide) {
         children,
     };
 }
+/**
+ * Egyszerű carousel 3D perspective effektekkel, nyíl navigációval és dot indikátorokkal.
+ *
+ * @category interactive
+ * @menu Carousel
+ * @order 3
+ * @summary Egyszerű carousel 3D perspective effektekkel, nyíl navigációval és dot indikátorokkal.
+ */
 function createCarousel(params) {
     const labels = params.labels ?? {};
     const rootAttrs = {
@@ -1047,6 +1148,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Kódblokk nyelv megadásával és syntax highlighting-gel.
+ *
+ * @category content
+ * @menu Code block
+ * @order 6
+ * @summary Kódblokk nyelv megadásával és syntax highlighting-gel.
+ */
 function createCodeBlock(params) {
     const children = [];
     const copyable = params.copyable !== false;
@@ -1161,6 +1270,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Egyéni dátum kiválasztó naptár popup-pal.
+ *
+ * @category forms
+ * @menu Custom date picker
+ * @order 22
+ * @summary Egyéni dátum kiválasztó naptár popup-pal.
+ */
 function createCustomDatePicker(params) {
     let selectedDate = params.value || "";
     const rootAttrs = {
@@ -1264,6 +1381,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Egyéni dátumtartomány kiválasztó.
+ *
+ * @category forms
+ * @menu Custom date range picker
+ * @order 26
+ * @summary Egyéni dátumtartomány kiválasztó.
+ */
 function createCustomDateRangePicker(params) {
     let startDate = params.startValue || "";
     let endDate = params.endValue || "";
@@ -1391,6 +1516,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Egyéni dátum + idő kiválasztó.
+ *
+ * @category forms
+ * @menu Custom date time picker
+ * @order 25
+ * @summary Egyéni dátum + idő kiválasztó.
+ */
 function createCustomDateTimePicker(params) {
     let selectedDate = params.value || "";
     let currentYear = new Date().getFullYear();
@@ -1501,6 +1634,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Egyéni hónap kiválasztó.
+ *
+ * @category forms
+ * @menu Custom month picker
+ * @order 24
+ * @summary Egyéni hónap kiválasztó.
+ */
 function createCustomMonthPicker(params) {
     let selectedMonth = params.value || "";
     let currentYear = new Date().getFullYear();
@@ -1590,6 +1731,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../i18n */ "./src/i18n.ts");
 
 
+/**
+ * Custom legördülő egyéni stílussal.
+ *
+ * @category forms
+ * @menu Custom select
+ * @order 20
+ * @summary Custom legördülő egyéni stílussal.
+ */
 function createCustomSelect(params) {
     let selectedValue = params.value;
     let isOpen = false;
@@ -1711,6 +1860,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Egyéni hét kiválasztó.
+ *
+ * @category forms
+ * @menu Custom week picker
+ * @order 23
+ * @summary Egyéni hét kiválasztó.
+ */
 function createCustomWeekPicker(params) {
     let selectedWeek = params.value || "";
     let currentYear = new Date().getFullYear();
@@ -1810,6 +1967,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Vízszintes vonal elválasztáshoz.
+ *
+ * @category content
+ * @menu Divider
+ * @order 11
+ * @summary Vízszintes vonal elválasztáshoz.
+ */
 function createDivider(params) {
     const rootAttrs = { class: `divider${params.class ? ` ${params.class}` : ""}` };
     if (params.id)
@@ -1853,6 +2018,14 @@ function getFileIcon(name) {
     };
     return iconMap[ext] || "\uD83D\uDCC1";
 }
+/**
+ * Egyszerű fájl feltöltő mező, drag-and-drop támogatással és tallózás gombbal.
+ *
+ * @category forms
+ * @menu Drag and drop file input
+ * @order 27
+ * @summary Egyszerű fájl feltöltő mező, drag-and-drop támogatással és tallózás gombbal.
+ */
 function createDragAndDropFileInput(params) {
     let files = [];
     const rootAttrs = {
@@ -2015,6 +2188,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Oldalsó panel ami felülúszik a tartalmon, overlay réteggel.
+ *
+ * @category navigation
+ * @menu Drawer
+ * @order 5
+ * @summary Oldalsó panel ami felülúszik a tartalmon, overlay réteggel.
+ */
 function createDrawer(params) {
     const id = params.id;
     const defaultState = params.defaultState || "closed";
@@ -2076,6 +2257,11 @@ function createDrawer(params) {
     }
     return sidebar;
 }
+/**
+ * Megnyitja a drawert (alapból a `sidebar-drawer`).
+ *
+ * @group overlays
+ */
 function openDrawer(id = "sidebar-drawer") {
     const sidebar = document.getElementById(`${id}-sidebar`);
     if (!sidebar)
@@ -2096,6 +2282,11 @@ function openDrawer(id = "sidebar-drawer") {
         document.body.classList.add("drawer-push-open");
     }
 }
+/**
+ * Bezárja a drawert (alapból a `sidebar-drawer`).
+ *
+ * @group overlays
+ */
 function closeDrawer(id = "sidebar-drawer") {
     const sidebar = document.getElementById(`${id}-sidebar`);
     if (!sidebar)
@@ -2206,6 +2397,14 @@ function getInputFactory(type) {
     };
     return map[type] || null;
 }
+/**
+ * Általáns form tömbbe szedett input konfigurációkkal.
+ *
+ * @category forms
+ * @menu Form
+ * @order 17
+ * @summary Általáns form tömbbe szedett input konfigurációkkal.
+ */
 function createForm(params) {
     const formAttrs = {};
     if (params.id)
@@ -2782,6 +2981,11 @@ function wire(root) {
  * mérföldkövekkel (pötty, gyémánt vagy kártya), mai nap vonallal, csoportokkal, kijelöléssel és
  * húzással átrendezhető sorokkal. Nyelvváltáskor a feliratok, hónapnevek és időszakok frissülnek,
  * a kijelölés, a sorrend és a görgetés megmarad.
+ *
+ * @category interactive
+ * @menu Gantt
+ * @order 5
+ * @summary Gantt-diagram: idősávok, mérföldkövek, csoportok, mai nap vonal, kijelölés és átrendezhető sorok.
  */
 function createGantt(params) {
     const root = el("div", `gantt${params.class ? ` ${params.class}` : ""}`);
@@ -2843,6 +3047,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Rács elrendezés oszlopokkal.
+ *
+ * @category content
+ * @menu Grid
+ * @order 2
+ * @summary Rács elrendezés oszlopokkal.
+ */
 function createGrid(params) {
     const style = { display: "grid", gap: params.gap || "1rem" };
     if (params.columns) {
@@ -2883,6 +3095,11 @@ function toElement(n) {
  * Önállóan töltő kép: betöltés alatt spinner (injektálható), siker esetén a kép,
  * hiba esetén fallback újrapróbálás gombbal. A figure `data-state` attribútuma
  * (loading / loaded / error) stílushoz használható.
+ *
+ * @category content
+ * @menu Image
+ * @order 7
+ * @summary Kép captionnal.
  */
 function createImage(params) {
     const strategy = params.strategy ?? "image";
@@ -3101,6 +3318,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Stilizált hivatkozás.
+ *
+ * @category content
+ * @menu Link
+ * @order 10
+ * @summary Stilizált hivatkozás.
+ */
 function createLink(params) {
     const rootAttrs = {
         class: `link${params.class ? ` ${params.class}` : ""}`,
@@ -3135,6 +3360,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Rendezetlen lista (ul) elemekből.
+ *
+ * @category content
+ * @menu Unordered list
+ * @order 12
+ * @summary Rendezetlen lista (ul) elemekből.
+ */
 function createUnorderedList(data, params) {
     const attrs = {
         class: `unsorted-list${params.class ? ` ${params.class}` : ""}`,
@@ -3152,6 +3385,14 @@ function createUnorderedList(data, params) {
         })),
     });
 }
+/**
+ * Rendezett lista (ol) indulásos számmal.
+ *
+ * @category content
+ * @menu Ordered list
+ * @order 13
+ * @summary Rendezett lista (ol) indulásos számmal.
+ */
 function createOrderedList(data, params) {
     const attrs = {
         class: `ordered-list${params.class ? ` ${params.class}` : ""}`,
@@ -3267,6 +3508,14 @@ function buildMenuItem(item, collapsible) {
         children,
     };
 }
+/**
+ * Egyszerű menü linkekkel, drawer-ben használható navigációs listaként.
+ *
+ * @category navigation
+ * @menu Menu
+ * @order 4
+ * @summary Egyszerű menü linkekkel, drawer-ben használható navigációs listaként.
+ */
 function createMenu(params) {
     const collapsible = params.collapsible ?? false;
     return (0,_dom__WEBPACK_IMPORTED_MODULE_0__.createDOMElem)({
@@ -3297,6 +3546,11 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/**
+ * Megnyit egy `createModal`-lal létrehozott modált az azonosítója alapján.
+ *
+ * @group overlays
+ */
 function openModal(id) {
     const portal = document.getElementById(`${id}-portal`);
     if (portal) {
@@ -3306,6 +3560,11 @@ function openModal(id) {
         portal.classList.remove("hidden");
     }
 }
+/**
+ * Bezár egy modált az azonosítója alapján.
+ *
+ * @group overlays
+ */
 function closeModal(id) {
     const portal = document.getElementById(`${id}-portal`);
     if (portal) {
@@ -3317,6 +3576,14 @@ function closeModal(id) {
     }
 }
 const toCss = (v) => (typeof v === "number" ? `${v}px` : v);
+/**
+ * Modál dialógus ablak, ami portálként a body végére kerül.
+ *
+ * @category overlays
+ * @menu Modal
+ * @order 1
+ * @summary Modál dialógus ablak, ami portálként a body végére kerül.
+ */
 function createModal(content, actions, params) {
     const bodyChildren = Array.isArray(content.body) ? content.body : [content.body];
     const modal = (0,_dom__WEBPACK_IMPORTED_MODULE_0__.createDOMElem)({
@@ -3482,6 +3749,11 @@ function el(tag, className, attrs = {}) {
  * Egyedi zenelejátszó: lejátszás / szünet, előző / következő, léptethető időcsík,
  * hangerő, ismétlés és lejátszási lista. A gyökérelem `data-state` attribútuma
  * (paused / playing / loading / error) stílushoz használható.
+ *
+ * @category content
+ * @menu Music player
+ * @order 9
+ * @summary Zenelejátszó lejátszási listával, időcsíkkal, hangerővel és ismétléssel.
  */
 function createMusicPlayer(params) {
     // Feliratok: a paraméterből, különben a beépített (nyelvváltáskor frissülő) katalógusból
@@ -3859,6 +4131,14 @@ function buildNavItem(item) {
         children,
     };
 }
+/**
+ * Navigációs sáv menüpontokkal és almenüvel.
+ *
+ * @category navigation
+ * @menu Nav
+ * @order 1
+ * @summary Navigációs sáv menüpontokkal és almenüvel.
+ */
 function createNav(params) {
     const navAttrs = { class: `nav${params.class ? ` ${params.class}` : ""}` };
     if (params.id)
@@ -3892,6 +4172,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Sima bekezdés szöveg.
+ *
+ * @category content
+ * @menu Paragraph
+ * @order 3
+ * @summary Sima bekezdés szöveg.
+ */
 function createParagraph(params) {
     const attrs = {};
     if (params.id)
@@ -3921,6 +4209,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Folyamatjelző egyéni színnel és százalék kijelzéssel.
+ *
+ * @category feedback
+ * @menu Progress bar
+ * @order 4
+ * @summary Folyamatjelző egyéni színnel és százalék kijelzéssel.
+ */
 function createProgressBar(params) {
     const max = params.max || 100;
     const percentage = Math.min(Math.max((params.value / max) * 100, 0), 100);
@@ -3980,6 +4276,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../i18n */ "./src/i18n.ts");
 
 
+/**
+ * Töltés indikátor meretre váltással.
+ *
+ * @category feedback
+ * @menu Spinner
+ * @order 3
+ * @summary Töltés indikátor meretre váltással.
+ */
 function createSpinner(params) {
     const sizeMap = { sm: "1rem", md: "2rem", lg: "3rem" };
     const size = sizeMap[params.size || "md"];
@@ -4453,6 +4757,11 @@ __webpack_require__.r(__webpack_exports__);
 /**
  * Tabok a WAI-ARIA tabs minta szerint: roving tabindex, nyilak (körbeér), Home / End,
  * a fókusz aktivál.
+ *
+ * @category navigation
+ * @menu Tabs
+ * @order 3
+ * @summary Lapozható tabok külön tartalommal.
  */
 function createTabs(params) {
     const activeId = params.tabs.some((t) => t.id === params.activeTab) ? params.activeTab : params.tabs[0]?.id;
@@ -4559,6 +4868,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Szövegdoboz sorokkal és oszlopokkal.
+ *
+ * @category forms
+ * @menu Textarea
+ * @order 21
+ * @summary Szövegdoboz sorokkal és oszlopokkal.
+ */
 function createTextarea(params) {
     const events = [];
     if (params.onChange)
@@ -4634,6 +4951,11 @@ function buildItem(item) {
 /**
  * Függőleges idővonal, váltakozó oldalú kártyákkal (keskeny képernyőn egy oszlop).
  * Kompakt nézetben a leírások rejtettek: az `is-compact` osztály kapcsolásával váltható.
+ *
+ * @category interactive
+ * @menu Timeline
+ * @order 4
+ * @summary Váltakozó oldalú kártyák; keskeny képernyőn egy oszlop.
  */
 function createTimeline(params) {
     const attrs = {
@@ -4668,6 +4990,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
 const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
+/**
+ * Címsor h1-h6 szintekkel.
+ *
+ * @category content
+ * @menu Title
+ * @order 4
+ * @summary Címsor h1-h6 szintekkel.
+ */
 function createTitle(params, level = 1) {
     const index = Math.max(1, Math.min(6, Math.abs(level))) - 1;
     const attrs = {};
@@ -4726,6 +5056,14 @@ function removeToast(toast) {
         }
     }, 300);
 }
+/**
+ * Ideiglenes értesítés.
+ *
+ * @category feedback
+ * @menu Toast
+ * @order 5
+ * @summary Ideiglenes értesítés.
+ */
 function createToast(params) {
     const duration = params.duration || 3000;
     const position = params.position || "top-right";
@@ -4779,6 +5117,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../i18n */ "./src/i18n.ts");
 
 
+/**
+ * Buborék tooltip különböző pozíciókkal. Vidd az egeret az elemek fölé!
+ *
+ * @category interactive
+ * @menu Tooltip
+ * @order 2
+ * @summary Buborék tooltip különböző pozíciókkal. Vidd az egeret az elemek fölé!
+ */
 function createTooltip(params) {
     const rootAttrs = {
         class: `tooltip-wrapper${params.class ? ` ${params.class}` : ""}`,
@@ -4847,6 +5193,11 @@ function guessType(src) {
  * siker esetén a lejátszó, hiba esetén fallback újrapróbálás gombbal. Ugyanúgy viselkedik,
  * mint a `createImage`: a keret a megadott méretű már betöltés és hiba alatt is.
  * A figure `data-state` attribútuma (loading / loaded / error) stílushoz használható.
+ *
+ * @category content
+ * @menu Video
+ * @order 8
+ * @summary Videó lejátszó (mp4, webm, ogg) betöltés-jelzővel, hibakezeléssel és megadott méretű kerettel.
  */
 function createVideo(params) {
     const retries = params.retries ?? 0;
@@ -5449,6 +5800,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Sortörést (`<br>`) ad a megadott szülőhöz.
+ *
+ * @group utils
+ */
 function newLine(parent) {
     return (0,_dom__WEBPACK_IMPORTED_MODULE_0__.createDOMElem)({ parent, tag: "br" });
 }
@@ -5694,6 +6050,8 @@ function isPluralNode(node) {
  * Egymásba ágyazott objektumból lapos `kulcs → szöveg` térkép (a `registerMessages` ezt automatikusan elvégzi).
  * @example flattenMessages({ form: { name: "Név" }, items: { one: "{count} elem", other: "{count} elem" } })
  *          // { "form.name": "Név", "items_one": "{count} elem", "items_other": "{count} elem" }
+
+ * @group i18n
  */
 function flattenMessages(tree, prefix = "") {
     const out = {};
@@ -5716,13 +6074,17 @@ function flattenMessages(tree, prefix = "") {
     }
     return out;
 }
-/** Üzenetek hozzáadása egy nyelvhez (a meglévő kulcsok felülíródnak). Lapos és egymásba ágyazott objektumot is elfogad. Nem vált nyelvet. */
+/** Üzenetek hozzáadása egy nyelvhez (a meglévő kulcsok felülíródnak). Lapos és egymásba ágyazott objektumot is elfogad. Nem vált nyelvet.
+ * @group i18n
+ */
 function registerMessages(lang, messages) {
     catalogs.set(lang, { ...(catalogs.get(lang) ?? {}), ...flattenMessages(messages) });
 }
 /**
  * Több nyelv egyszerre egyetlen objektumból: `{ hu: { ... }, en: { ... } }`. A `prefix` minden kulcs elé kerül.
  * @example registerTranslations({ hu: { form: { save: "Mentés" } }, en: { form: { save: "Save" } } });
+
+ * @group i18n
  */
 function registerTranslations(translations, options = {}) {
     for (const [lang, tree] of Object.entries(translations)) {
@@ -5760,6 +6122,8 @@ function buildRefs(trees, prefix) {
  * });
  * createTextInput({ parent, id: "n", labelText: m.form.name });   // nyelvváltáskor frissül
  * createButtonInput({ parent, id: "s", text: m.form.save });
+
+ * @group i18n
  */
 function defineMessages(translations, options = {}) {
     registerTranslations(translations, options);
@@ -5768,6 +6132,8 @@ function defineMessages(translations, options = {}) {
 /**
  * Üzenetek betöltése JSON URL-ről vagy aszinkron függvényből, majd regisztrálása.
  * @example await loadMessages("de", "/locales/de.json"); setLocale("de");
+
+ * @group i18n
  */
 async function loadMessages(lang, source, init) {
     let messages;
@@ -5782,18 +6148,32 @@ async function loadMessages(lang, source, init) {
     }
     registerMessages(lang, messages);
 }
-/** A regisztrált nyelvek kódjai */
+/** A regisztrált nyelvek kódjai
+ * @group i18n
+ */
 function getLocales() {
     return [...catalogs.keys()];
 }
+/**
+ * Az aktuális nyelv kódja.
+ *
+ * @group i18n
+ */
 function getLocale() {
     return locale;
 }
-/** Visszaeső nyelv: ennek a katalógusából pótoljuk a hiányzó kulcsokat (alapból "hu") */
+/** Visszaeső nyelv: ennek a katalógusából pótoljuk a hiányzó kulcsokat (alapból "hu")
+ * @group i18n
+ */
 function setFallbackLocale(lang) {
     fallbackLocale = lang;
     notify();
 }
+/**
+ * A visszaeső nyelv kódja.
+ *
+ * @group i18n
+ */
 function getFallbackLocale() {
     return fallbackLocale;
 }
@@ -5826,22 +6206,30 @@ function interpolate(text, params) {
 /**
  * Azonnali fordítás az aktuális nyelven. Hiányzó kulcsnál a visszaeső nyelv, majd a `fallback`, végül a kulcs.
  * Figyelem: az eredmény sima szöveg, nyelvváltáskor nem frissül; komponens-paraméterbe `tr()`-t vagy `() => t(...)`-t adj.
+
+ * @group i18n
  */
 function t(key, params, fallback) {
     return interpolate(lookup(key, params) ?? fallback ?? key, params);
 }
-/** "Élő" fordítási hivatkozás: bármelyik komponens-szöveg paraméterbe adható, nyelvváltáskor frissül. */
+/** "Élő" fordítási hivatkozás: bármelyik komponens-szöveg paraméterbe adható, nyelvváltáskor frissül.
+ * @group i18n
+ */
 function tr(key, params, fallback) {
     return { kind: "tr", key, params, fallback };
 }
 function isTextRef(v) {
     return typeof v === "object" && v !== null && v.kind === "tr" && typeof v.key === "string";
 }
-/** Igaz, ha az érték nyelvváltáskor újraszámolódik (TextRef vagy függvény) */
+/** Igaz, ha az érték nyelvváltáskor újraszámolódik (TextRef vagy függvény)
+ * @group i18n
+ */
 function isReactiveText(v) {
     return typeof v === "function" || isTextRef(v);
 }
-/** A szöveg aktuális értéke (üres string, ha nincs megadva) */
+/** A szöveg aktuális értéke (üres string, ha nincs megadva)
+ * @group i18n
+ */
 function resolveText(v) {
     if (v == null)
         return "";
@@ -5858,11 +6246,15 @@ const weak = (el) => typeof WeakRef === "function" ? new WeakRef(el) : { deref: 
  * Egy elem frissítése nyelvváltáskor. A hivatkozás gyenge (az elem eldobható); a `run` függvény ne tartson
  * erős hivatkozást az elemre kívülről, az elemet paraméterként kapja. A DOM-ból két egymást követő
  * nyelvváltáskor is kimaradt elemeket a rendszer elfelejti.
+
+ * @group i18n
  */
 function watchLocale(el, run) {
     watchers.add({ ref: weak(el), run: run, strikes: 0 });
 }
-/** Nyelvváltás figyelése (pl. saját állapot frissítéséhez). Visszaadja a leiratkozó függvényt. */
+/** Nyelvváltás figyelése (pl. saját állapot frissítéséhez). Visszaadja a leiratkozó függvényt.
+ * @group i18n
+ */
 function onLocaleChange(cb) {
     listeners.add(cb);
     return () => listeners.delete(cb);
@@ -5894,6 +6286,8 @@ function notify() {
 /**
  * Nyelv váltása: frissíti az összes szöveget, amit `tr()`-rel / függvénnyel adtál át, a beépített feliratokat,
  * és beállítja a `<html lang>` attribútumot. Ha a katalógus még nincs betöltve, előbb hívd a `loadMessages`-t.
+
+ * @group i18n
  */
 function setLocale(lang, options = {}) {
     if (lang === locale)
@@ -5919,78 +6313,78 @@ function builtin(key, fallback) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   SpecError: () => (/* reexport safe */ _spec_errors__WEBPACK_IMPORTED_MODULE_6__.SpecError),
-/* harmony export */   Store: () => (/* reexport safe */ _spec_store__WEBPACK_IMPORTED_MODULE_7__.Store),
+/* harmony export */   SpecError: () => (/* reexport safe */ _spec_errors__WEBPACK_IMPORTED_MODULE_7__.SpecError),
+/* harmony export */   Store: () => (/* reexport safe */ _spec_store__WEBPACK_IMPORTED_MODULE_8__.Store),
 /* harmony export */   YamlError: () => (/* reexport safe */ _spec_parseYaml__WEBPACK_IMPORTED_MODULE_5__.YamlError),
-/* harmony export */   asyncImage: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.asyncImage),
+/* harmony export */   asyncImage: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.asyncImage),
 /* harmony export */   buildUI: () => (/* reexport safe */ _spec_build__WEBPACK_IMPORTED_MODULE_3__.buildUI),
-/* harmony export */   closeDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.closeDrawer),
-/* harmony export */   closeModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.closeModal),
-/* harmony export */   createAccordion: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createAccordion),
-/* harmony export */   createAlert: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createAlert),
-/* harmony export */   createAvatar: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createAvatar),
-/* harmony export */   createBadge: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createBadge),
-/* harmony export */   createBlockquote: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createBlockquote),
-/* harmony export */   createBreadcrumb: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createBreadcrumb),
-/* harmony export */   createButton: () => (/* reexport safe */ _buttons_createButton__WEBPACK_IMPORTED_MODULE_25__.createButton),
-/* harmony export */   createButtonInput: () => (/* reexport safe */ _buttons_createButtonInput__WEBPACK_IMPORTED_MODULE_26__.createButtonInput),
-/* harmony export */   createCard: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCard),
-/* harmony export */   createCarousel: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCarousel),
-/* harmony export */   createCheckbox: () => (/* reexport safe */ _inputs_createCheckbox__WEBPACK_IMPORTED_MODULE_20__.createCheckbox),
-/* harmony export */   createCodeBlock: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCodeBlock),
-/* harmony export */   createColorInput: () => (/* reexport safe */ _inputs_createColorInput__WEBPACK_IMPORTED_MODULE_21__.createColorInput),
-/* harmony export */   createContainer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createContainer),
-/* harmony export */   createCustomDatePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomDatePicker),
-/* harmony export */   createCustomDateRangePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomDateRangePicker),
-/* harmony export */   createCustomDateTimePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomDateTimePicker),
-/* harmony export */   createCustomMonthPicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomMonthPicker),
-/* harmony export */   createCustomSelect: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomSelect),
-/* harmony export */   createCustomWeekPicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createCustomWeekPicker),
-/* harmony export */   createDateInput: () => (/* reexport safe */ _inputs_createDateInput__WEBPACK_IMPORTED_MODULE_15__.createDateInput),
-/* harmony export */   createDatetimeInput: () => (/* reexport safe */ _inputs_createDatetimeInput__WEBPACK_IMPORTED_MODULE_16__.createDatetimeInput),
-/* harmony export */   createDivider: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createDivider),
-/* harmony export */   createDragAndDropFileInput: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createDragAndDropFileInput),
-/* harmony export */   createDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createDrawer),
-/* harmony export */   createEmailInput: () => (/* reexport safe */ _inputs_createEmailInput__WEBPACK_IMPORTED_MODULE_12__.createEmailInput),
-/* harmony export */   createFileInput: () => (/* reexport safe */ _inputs_createFileInput__WEBPACK_IMPORTED_MODULE_22__.createFileInput),
-/* harmony export */   createForm: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createForm),
-/* harmony export */   createGantt: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createGantt),
-/* harmony export */   createGrid: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createGrid),
-/* harmony export */   createHiddenInput: () => (/* reexport safe */ _inputs_createHiddenInput__WEBPACK_IMPORTED_MODULE_24__.createHiddenInput),
-/* harmony export */   createImage: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createImage),
-/* harmony export */   createLink: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createLink),
+/* harmony export */   closeDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.closeDrawer),
+/* harmony export */   closeModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.closeModal),
+/* harmony export */   createAccordion: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createAccordion),
+/* harmony export */   createAlert: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createAlert),
+/* harmony export */   createAvatar: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createAvatar),
+/* harmony export */   createBadge: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createBadge),
+/* harmony export */   createBlockquote: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createBlockquote),
+/* harmony export */   createBreadcrumb: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createBreadcrumb),
+/* harmony export */   createButton: () => (/* reexport safe */ _buttons_createButton__WEBPACK_IMPORTED_MODULE_26__.createButton),
+/* harmony export */   createButtonInput: () => (/* reexport safe */ _buttons_createButtonInput__WEBPACK_IMPORTED_MODULE_27__.createButtonInput),
+/* harmony export */   createCard: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCard),
+/* harmony export */   createCarousel: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCarousel),
+/* harmony export */   createCheckbox: () => (/* reexport safe */ _inputs_createCheckbox__WEBPACK_IMPORTED_MODULE_21__.createCheckbox),
+/* harmony export */   createCodeBlock: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCodeBlock),
+/* harmony export */   createColorInput: () => (/* reexport safe */ _inputs_createColorInput__WEBPACK_IMPORTED_MODULE_22__.createColorInput),
+/* harmony export */   createContainer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createContainer),
+/* harmony export */   createCustomDatePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomDatePicker),
+/* harmony export */   createCustomDateRangePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomDateRangePicker),
+/* harmony export */   createCustomDateTimePicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomDateTimePicker),
+/* harmony export */   createCustomMonthPicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomMonthPicker),
+/* harmony export */   createCustomSelect: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomSelect),
+/* harmony export */   createCustomWeekPicker: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createCustomWeekPicker),
+/* harmony export */   createDateInput: () => (/* reexport safe */ _inputs_createDateInput__WEBPACK_IMPORTED_MODULE_16__.createDateInput),
+/* harmony export */   createDatetimeInput: () => (/* reexport safe */ _inputs_createDatetimeInput__WEBPACK_IMPORTED_MODULE_17__.createDatetimeInput),
+/* harmony export */   createDivider: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createDivider),
+/* harmony export */   createDragAndDropFileInput: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createDragAndDropFileInput),
+/* harmony export */   createDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createDrawer),
+/* harmony export */   createEmailInput: () => (/* reexport safe */ _inputs_createEmailInput__WEBPACK_IMPORTED_MODULE_13__.createEmailInput),
+/* harmony export */   createFileInput: () => (/* reexport safe */ _inputs_createFileInput__WEBPACK_IMPORTED_MODULE_23__.createFileInput),
+/* harmony export */   createForm: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createForm),
+/* harmony export */   createGantt: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createGantt),
+/* harmony export */   createGrid: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createGrid),
+/* harmony export */   createHiddenInput: () => (/* reexport safe */ _inputs_createHiddenInput__WEBPACK_IMPORTED_MODULE_25__.createHiddenInput),
+/* harmony export */   createImage: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createImage),
+/* harmony export */   createLink: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createLink),
 /* harmony export */   createLocalizedElem: () => (/* reexport safe */ _dom__WEBPACK_IMPORTED_MODULE_2__.createDOMElem),
-/* harmony export */   createMenu: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createMenu),
-/* harmony export */   createModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createModal),
-/* harmony export */   createMonthInput: () => (/* reexport safe */ _inputs_createMonthInput__WEBPACK_IMPORTED_MODULE_18__.createMonthInput),
-/* harmony export */   createMusicPlayer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createMusicPlayer),
-/* harmony export */   createNav: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createNav),
-/* harmony export */   createNumberInput: () => (/* reexport safe */ _inputs_createNumberInput__WEBPACK_IMPORTED_MODULE_14__.createNumberInput),
-/* harmony export */   createOrderedList: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createOrderedList),
-/* harmony export */   createParagraph: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createParagraph),
-/* harmony export */   createPasswordInput: () => (/* reexport safe */ _inputs_createPasswordInput__WEBPACK_IMPORTED_MODULE_13__.createPasswordInput),
-/* harmony export */   createProgressBar: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createProgressBar),
-/* harmony export */   createRadio: () => (/* reexport safe */ _selection_createRadio__WEBPACK_IMPORTED_MODULE_30__.createRadio),
-/* harmony export */   createRangeInput: () => (/* reexport safe */ _inputs_createRangeInput__WEBPACK_IMPORTED_MODULE_23__.createRangeInput),
-/* harmony export */   createResetInput: () => (/* reexport safe */ _buttons_createResetInput__WEBPACK_IMPORTED_MODULE_28__.createResetInput),
-/* harmony export */   createSearchInput: () => (/* reexport safe */ _inputs_createSearchInput__WEBPACK_IMPORTED_MODULE_11__.createSearchInput),
-/* harmony export */   createSelect: () => (/* reexport safe */ _selection_createSelect__WEBPACK_IMPORTED_MODULE_29__.createSelect),
-/* harmony export */   createSpinner: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createSpinner),
-/* harmony export */   createSubmitInput: () => (/* reexport safe */ _buttons_createSubmitInput__WEBPACK_IMPORTED_MODULE_27__.createSubmitInput),
-/* harmony export */   createTable: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTable),
-/* harmony export */   createTabs: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTabs),
-/* harmony export */   createTelInput: () => (/* reexport safe */ _inputs_createTelInput__WEBPACK_IMPORTED_MODULE_9__.createTelInput),
-/* harmony export */   createTextInput: () => (/* reexport safe */ _inputs_createTextInput__WEBPACK_IMPORTED_MODULE_8__.createTextInput),
-/* harmony export */   createTextarea: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTextarea),
-/* harmony export */   createTimeInput: () => (/* reexport safe */ _inputs_createTimeInput__WEBPACK_IMPORTED_MODULE_17__.createTimeInput),
-/* harmony export */   createTimeline: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTimeline),
-/* harmony export */   createTitle: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTitle),
-/* harmony export */   createToast: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createToast),
-/* harmony export */   createTooltip: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createTooltip),
-/* harmony export */   createUnorderedList: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createUnorderedList),
-/* harmony export */   createUrlInput: () => (/* reexport safe */ _inputs_createUrlInput__WEBPACK_IMPORTED_MODULE_10__.createUrlInput),
-/* harmony export */   createVideo: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.createVideo),
-/* harmony export */   createWeekInput: () => (/* reexport safe */ _inputs_createWeekInput__WEBPACK_IMPORTED_MODULE_19__.createWeekInput),
+/* harmony export */   createMenu: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createMenu),
+/* harmony export */   createModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createModal),
+/* harmony export */   createMonthInput: () => (/* reexport safe */ _inputs_createMonthInput__WEBPACK_IMPORTED_MODULE_19__.createMonthInput),
+/* harmony export */   createMusicPlayer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createMusicPlayer),
+/* harmony export */   createNav: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createNav),
+/* harmony export */   createNumberInput: () => (/* reexport safe */ _inputs_createNumberInput__WEBPACK_IMPORTED_MODULE_15__.createNumberInput),
+/* harmony export */   createOrderedList: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createOrderedList),
+/* harmony export */   createParagraph: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createParagraph),
+/* harmony export */   createPasswordInput: () => (/* reexport safe */ _inputs_createPasswordInput__WEBPACK_IMPORTED_MODULE_14__.createPasswordInput),
+/* harmony export */   createProgressBar: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createProgressBar),
+/* harmony export */   createRadio: () => (/* reexport safe */ _selection_createRadio__WEBPACK_IMPORTED_MODULE_31__.createRadio),
+/* harmony export */   createRangeInput: () => (/* reexport safe */ _inputs_createRangeInput__WEBPACK_IMPORTED_MODULE_24__.createRangeInput),
+/* harmony export */   createResetInput: () => (/* reexport safe */ _buttons_createResetInput__WEBPACK_IMPORTED_MODULE_29__.createResetInput),
+/* harmony export */   createSearchInput: () => (/* reexport safe */ _inputs_createSearchInput__WEBPACK_IMPORTED_MODULE_12__.createSearchInput),
+/* harmony export */   createSelect: () => (/* reexport safe */ _selection_createSelect__WEBPACK_IMPORTED_MODULE_30__.createSelect),
+/* harmony export */   createSpinner: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createSpinner),
+/* harmony export */   createSubmitInput: () => (/* reexport safe */ _buttons_createSubmitInput__WEBPACK_IMPORTED_MODULE_28__.createSubmitInput),
+/* harmony export */   createTable: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTable),
+/* harmony export */   createTabs: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTabs),
+/* harmony export */   createTelInput: () => (/* reexport safe */ _inputs_createTelInput__WEBPACK_IMPORTED_MODULE_10__.createTelInput),
+/* harmony export */   createTextInput: () => (/* reexport safe */ _inputs_createTextInput__WEBPACK_IMPORTED_MODULE_9__.createTextInput),
+/* harmony export */   createTextarea: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTextarea),
+/* harmony export */   createTimeInput: () => (/* reexport safe */ _inputs_createTimeInput__WEBPACK_IMPORTED_MODULE_18__.createTimeInput),
+/* harmony export */   createTimeline: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTimeline),
+/* harmony export */   createTitle: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTitle),
+/* harmony export */   createToast: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createToast),
+/* harmony export */   createTooltip: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createTooltip),
+/* harmony export */   createUnorderedList: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createUnorderedList),
+/* harmony export */   createUrlInput: () => (/* reexport safe */ _inputs_createUrlInput__WEBPACK_IMPORTED_MODULE_11__.createUrlInput),
+/* harmony export */   createVideo: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.createVideo),
+/* harmony export */   createWeekInput: () => (/* reexport safe */ _inputs_createWeekInput__WEBPACK_IMPORTED_MODULE_20__.createWeekInput),
 /* harmony export */   defineMessages: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.defineMessages),
 /* harmony export */   enMessages: () => (/* reexport safe */ _locales__WEBPACK_IMPORTED_MODULE_0__.en),
 /* harmony export */   flattenMessages: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.flattenMessages),
@@ -6001,16 +6395,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   isReactiveText: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.isReactiveText),
 /* harmony export */   loadMessages: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.loadMessages),
 /* harmony export */   mountYaml: () => (/* reexport safe */ _spec_mount__WEBPACK_IMPORTED_MODULE_4__.mountYaml),
-/* harmony export */   newLine: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.newLine),
+/* harmony export */   newLine: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.newLine),
 /* harmony export */   onLocaleChange: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.onLocaleChange),
-/* harmony export */   openDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.openDrawer),
-/* harmony export */   openModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_31__.openModal),
+/* harmony export */   openDrawer: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.openDrawer),
+/* harmony export */   openModal: () => (/* reexport safe */ _components__WEBPACK_IMPORTED_MODULE_32__.openModal),
 /* harmony export */   parseYaml: () => (/* reexport safe */ _spec_parseYaml__WEBPACK_IMPORTED_MODULE_5__.parseYaml),
 /* harmony export */   registerMessages: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.registerMessages),
 /* harmony export */   registerTranslations: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.registerTranslations),
 /* harmony export */   resolveText: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.resolveText),
 /* harmony export */   setFallbackLocale: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.setFallbackLocale),
 /* harmony export */   setLocale: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.setLocale),
+/* harmony export */   stringifyYaml: () => (/* reexport safe */ _spec_stringifyYaml__WEBPACK_IMPORTED_MODULE_6__.stringifyYaml),
 /* harmony export */   t: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.t),
 /* harmony export */   tr: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.tr),
 /* harmony export */   watchLocale: () => (/* reexport safe */ _i18n__WEBPACK_IMPORTED_MODULE_1__.watchLocale)
@@ -6021,33 +6416,35 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _spec_build__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./spec/build */ "./src/spec/build.ts");
 /* harmony import */ var _spec_mount__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./spec/mount */ "./src/spec/mount.ts");
 /* harmony import */ var _spec_parseYaml__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./spec/parseYaml */ "./src/spec/parseYaml.ts");
-/* harmony import */ var _spec_errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./spec/errors */ "./src/spec/errors.ts");
-/* harmony import */ var _spec_store__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./spec/store */ "./src/spec/store.ts");
-/* harmony import */ var _inputs_createTextInput__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./inputs/createTextInput */ "./src/inputs/createTextInput.ts");
-/* harmony import */ var _inputs_createTelInput__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./inputs/createTelInput */ "./src/inputs/createTelInput.ts");
-/* harmony import */ var _inputs_createUrlInput__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./inputs/createUrlInput */ "./src/inputs/createUrlInput.ts");
-/* harmony import */ var _inputs_createSearchInput__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./inputs/createSearchInput */ "./src/inputs/createSearchInput.ts");
-/* harmony import */ var _inputs_createEmailInput__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inputs/createEmailInput */ "./src/inputs/createEmailInput.ts");
-/* harmony import */ var _inputs_createPasswordInput__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./inputs/createPasswordInput */ "./src/inputs/createPasswordInput.ts");
-/* harmony import */ var _inputs_createNumberInput__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./inputs/createNumberInput */ "./src/inputs/createNumberInput.ts");
-/* harmony import */ var _inputs_createDateInput__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./inputs/createDateInput */ "./src/inputs/createDateInput.ts");
-/* harmony import */ var _inputs_createDatetimeInput__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./inputs/createDatetimeInput */ "./src/inputs/createDatetimeInput.ts");
-/* harmony import */ var _inputs_createTimeInput__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./inputs/createTimeInput */ "./src/inputs/createTimeInput.ts");
-/* harmony import */ var _inputs_createMonthInput__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./inputs/createMonthInput */ "./src/inputs/createMonthInput.ts");
-/* harmony import */ var _inputs_createWeekInput__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./inputs/createWeekInput */ "./src/inputs/createWeekInput.ts");
-/* harmony import */ var _inputs_createCheckbox__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./inputs/createCheckbox */ "./src/inputs/createCheckbox.ts");
-/* harmony import */ var _inputs_createColorInput__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./inputs/createColorInput */ "./src/inputs/createColorInput.ts");
-/* harmony import */ var _inputs_createFileInput__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./inputs/createFileInput */ "./src/inputs/createFileInput.ts");
-/* harmony import */ var _inputs_createRangeInput__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./inputs/createRangeInput */ "./src/inputs/createRangeInput.ts");
-/* harmony import */ var _inputs_createHiddenInput__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./inputs/createHiddenInput */ "./src/inputs/createHiddenInput.ts");
-/* harmony import */ var _buttons_createButton__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./buttons/createButton */ "./src/buttons/createButton.ts");
-/* harmony import */ var _buttons_createButtonInput__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./buttons/createButtonInput */ "./src/buttons/createButtonInput.ts");
-/* harmony import */ var _buttons_createSubmitInput__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./buttons/createSubmitInput */ "./src/buttons/createSubmitInput.ts");
-/* harmony import */ var _buttons_createResetInput__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./buttons/createResetInput */ "./src/buttons/createResetInput.ts");
-/* harmony import */ var _selection_createSelect__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./selection/createSelect */ "./src/selection/createSelect.ts");
-/* harmony import */ var _selection_createRadio__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./selection/createRadio */ "./src/selection/createRadio.ts");
-/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./components */ "./src/components/index.ts");
+/* harmony import */ var _spec_stringifyYaml__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./spec/stringifyYaml */ "./src/spec/stringifyYaml.ts");
+/* harmony import */ var _spec_errors__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./spec/errors */ "./src/spec/errors.ts");
+/* harmony import */ var _spec_store__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./spec/store */ "./src/spec/store.ts");
+/* harmony import */ var _inputs_createTextInput__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./inputs/createTextInput */ "./src/inputs/createTextInput.ts");
+/* harmony import */ var _inputs_createTelInput__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./inputs/createTelInput */ "./src/inputs/createTelInput.ts");
+/* harmony import */ var _inputs_createUrlInput__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./inputs/createUrlInput */ "./src/inputs/createUrlInput.ts");
+/* harmony import */ var _inputs_createSearchInput__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inputs/createSearchInput */ "./src/inputs/createSearchInput.ts");
+/* harmony import */ var _inputs_createEmailInput__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./inputs/createEmailInput */ "./src/inputs/createEmailInput.ts");
+/* harmony import */ var _inputs_createPasswordInput__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./inputs/createPasswordInput */ "./src/inputs/createPasswordInput.ts");
+/* harmony import */ var _inputs_createNumberInput__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./inputs/createNumberInput */ "./src/inputs/createNumberInput.ts");
+/* harmony import */ var _inputs_createDateInput__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./inputs/createDateInput */ "./src/inputs/createDateInput.ts");
+/* harmony import */ var _inputs_createDatetimeInput__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./inputs/createDatetimeInput */ "./src/inputs/createDatetimeInput.ts");
+/* harmony import */ var _inputs_createTimeInput__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./inputs/createTimeInput */ "./src/inputs/createTimeInput.ts");
+/* harmony import */ var _inputs_createMonthInput__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./inputs/createMonthInput */ "./src/inputs/createMonthInput.ts");
+/* harmony import */ var _inputs_createWeekInput__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./inputs/createWeekInput */ "./src/inputs/createWeekInput.ts");
+/* harmony import */ var _inputs_createCheckbox__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./inputs/createCheckbox */ "./src/inputs/createCheckbox.ts");
+/* harmony import */ var _inputs_createColorInput__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./inputs/createColorInput */ "./src/inputs/createColorInput.ts");
+/* harmony import */ var _inputs_createFileInput__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./inputs/createFileInput */ "./src/inputs/createFileInput.ts");
+/* harmony import */ var _inputs_createRangeInput__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./inputs/createRangeInput */ "./src/inputs/createRangeInput.ts");
+/* harmony import */ var _inputs_createHiddenInput__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./inputs/createHiddenInput */ "./src/inputs/createHiddenInput.ts");
+/* harmony import */ var _buttons_createButton__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./buttons/createButton */ "./src/buttons/createButton.ts");
+/* harmony import */ var _buttons_createButtonInput__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./buttons/createButtonInput */ "./src/buttons/createButtonInput.ts");
+/* harmony import */ var _buttons_createSubmitInput__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./buttons/createSubmitInput */ "./src/buttons/createSubmitInput.ts");
+/* harmony import */ var _buttons_createResetInput__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./buttons/createResetInput */ "./src/buttons/createResetInput.ts");
+/* harmony import */ var _selection_createSelect__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./selection/createSelect */ "./src/selection/createSelect.ts");
+/* harmony import */ var _selection_createRadio__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./selection/createRadio */ "./src/selection/createRadio.ts");
+/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./components */ "./src/components/index.ts");
 // Nyelvesítés: a beépített feliratok (hu, en) regisztrálása, majd a nyilvános i18n API
+
 
 
 
@@ -6097,6 +6494,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Jelölő négyzet.
+ *
+ * @category forms
+ * @menu Checkbox
+ * @order 13
+ * @summary Jelölő négyzet.
+ */
 function createCheckbox(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "checkbox" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6117,6 +6522,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Szín kiválasztó.
+ *
+ * @category forms
+ * @menu Color input
+ * @order 14
+ * @summary Szín kiválasztó.
+ */
 function createColorInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "color" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6137,6 +6550,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Dátum kiválasztó.
+ *
+ * @category forms
+ * @menu Date input
+ * @order 8
+ * @summary Dátum kiválasztó.
+ */
 function createDateInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "date" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6157,6 +6578,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Dátum és idő kiválasztó.
+ *
+ * @category forms
+ * @menu Datetime input
+ * @order 9
+ * @summary Dátum és idő kiválasztó.
+ */
 function createDatetimeInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "datetime-local" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6177,6 +6606,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * E-mail input.
+ *
+ * @category forms
+ * @menu Email input
+ * @order 5
+ * @summary E-mail input.
+ */
 function createEmailInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "email" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6197,6 +6634,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Fájl kiválasztó.
+ *
+ * @category forms
+ * @menu File input
+ * @order 15
+ * @summary Fájl kiválasztó.
+ */
 function createFileInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "file" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6241,6 +6686,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Hónap kiválasztó.
+ *
+ * @category forms
+ * @menu Month input
+ * @order 11
+ * @summary Hónap kiválasztó.
+ */
 function createMonthInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "month" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6261,6 +6714,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Szám input min/max/step paraméterrel.
+ *
+ * @category forms
+ * @menu Number input
+ * @order 7
+ * @summary Szám input min/max/step paraméterrel.
+ */
 function createNumberInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "number" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6285,6 +6746,14 @@ __webpack_require__.r(__webpack_exports__);
 
 const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+/**
+ * Jelszó input.
+ *
+ * @category forms
+ * @menu Password input
+ * @order 6
+ * @summary Jelszó input.
+ */
 function createPasswordInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "password" };
     const container = (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6333,6 +6802,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Csúska min/max/step paraméterrel.
+ *
+ * @category forms
+ * @menu Range input
+ * @order 16
+ * @summary Csúska min/max/step paraméterrel.
+ */
 function createRangeInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "range" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6353,6 +6830,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Keresési mezők.
+ *
+ * @category forms
+ * @menu Search input
+ * @order 4
+ * @summary Keresési mezők.
+ */
 function createSearchInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "search" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6373,6 +6858,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Telefonszám input.
+ *
+ * @category forms
+ * @menu Tel input
+ * @order 2
+ * @summary Telefonszám input.
+ */
 function createTelInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "tel" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6393,6 +6886,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Szöveg input létrehozása címkével.
+ *
+ * @category forms
+ * @menu Text input
+ * @order 1
+ * @summary Szöveg input létrehozása címkével.
+ */
 function createTextInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "text" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6413,6 +6914,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Idő kiválasztó.
+ *
+ * @category forms
+ * @menu Time input
+ * @order 10
+ * @summary Idő kiválasztó.
+ */
 function createTimeInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "time" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6433,6 +6942,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * URL input.
+ *
+ * @category forms
+ * @menu Url input
+ * @order 3
+ * @summary URL input.
+ */
 function createUrlInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "url" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6453,6 +6970,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../helpers */ "./src/helpers.ts");
 
+/**
+ * Hét kiválasztó.
+ *
+ * @category forms
+ * @menu Week input
+ * @order 12
+ * @summary Hét kiválasztó.
+ */
 function createWeekInput(params) {
     const conf = { ...params, labelfirst: params.labelfirst ?? true, type: "week" };
     return (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputContainer)(conf, (0,_helpers__WEBPACK_IMPORTED_MODULE_0__.createInputChildren)("input", conf));
@@ -6481,6 +7006,8 @@ __webpack_require__.r(__webpack_exports__);
  *
  * Új nyelv hozzáadása: `registerMessages("de", { "cdb.table.noResults": "Keine Treffer", ... })`.
  * A hiányzó kulcsok a visszaeső nyelvről (alapból magyar) pótlódnak.
+
+ * @group i18n
  */
 const hu = {
     "cdb.table.filter": "Szűrés…",
@@ -6555,6 +7082,11 @@ const hu = {
     "cdb.alert.close": "Bezárás",
     "cdb.toast.close": "Bezárás",
 };
+/**
+ * A könyvtár beépített angol feliratai (a `cdb.` előtagú kulcsok), a `huMessages` párja.
+ *
+ * @group i18n
+ */
 const en = {
     "cdb.table.filter": "Filter…",
     "cdb.table.filterAria": "Filter table",
@@ -6646,6 +7178,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Radio gomb csoport opciókkal.
+ *
+ * @category forms
+ * @menu Radio
+ * @order 19
+ * @summary Radio gomb csoport opciókkal.
+ */
 function createRadio(params) {
     const radioOptions = params.options.map((option, index) => {
         const checked = typeof params.value === "string"
@@ -6695,6 +7235,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dom */ "./src/dom.ts");
 
+/**
+ * Legördülő menü opciókkal.
+ *
+ * @category forms
+ * @menu Select
+ * @order 18
+ * @summary Legördülő menü opciókkal.
+ */
 function createSelect(params) {
     const optionChildren = params.options.map((opt) => {
         const optAttrs = { value: opt.value };
@@ -6764,6 +7312,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./store */ "./src/spec/store.ts");
 /* harmony import */ var _errors__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./errors */ "./src/spec/errors.ts");
 /* harmony import */ var _registry__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./registry */ "./src/spec/registry.ts");
+/* harmony import */ var _keywords_json__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./keywords.json */ "./src/spec/keywords.json");
+
 
 
 
@@ -6790,8 +7340,14 @@ const EVENTS = new Set([
     "mouseenter", "mouseleave", "mousedown", "mouseup", "pointerdown", "pointerup", "scroll", "wheel", "contextmenu", "dragstart",
     "dragend", "dragover", "drop", "touchstart", "touchend",
 ]);
-const RAW_RESERVED = new Set(["text", "html", "t", "args", "children", "style", "class", "attrs", "bind"]);
-const ACTIONS = new Set(["set", "toggle", "inc", "push", "open", "close"]);
+const NODE_KEYWORDS = _keywords_json__WEBPACK_IMPORTED_MODULE_9__.node;
+/** nyers elemen: ezek nem attribútumok */
+const RAW_RESERVED = new Set(Object.keys(NODE_KEYWORDS).filter((k) => NODE_KEYWORDS[k].on.includes("raw")));
+/** komponensen: ezek nem a komponens paraméterei, a leíró kezeli őket */
+const COMPONENT_SPECIAL = new Set(Object.keys(NODE_KEYWORDS).filter((k) => NODE_KEYWORDS[k].on.includes("component")));
+const ACTIONS = new Set(Object.keys(_keywords_json__WEBPACK_IMPORTED_MODULE_9__.actions));
+/** Az aktuális nyelv belső állapot-útvonala; a kifejezésekben `locale` néven érhető el. */
+const LOCALE_PATH = "$locale";
 /** Új hatókör: null-prototípusú, hogy az `Object.prototype` nevei (toString, ...) ne oldódjanak fel. */
 function child(scope, vars) {
     return Object.assign(Object.create(null), scope, vars);
@@ -6856,30 +7412,69 @@ function parseSelector(key, path) {
     return sel;
 }
 /* ===== Kifejezés-környezet és értékek ===== */
-function makeEnv(scope, ctx, deps, dataFirst = false) {
+/**
+ * Állapotra mutató hatókör-változó: az `each` elem-változója (és indexe) az állapotban él, így az elem értékének
+ * változásakor a kötések helyben frissülnek (az elem nem épül újra).
+ */
+class ScopeRef {
+    constructor(path) {
+        this.path = path;
+    }
+}
+function makeEnv(scope, ctx, deps, dataFirst = false, where = "") {
     const stateKeys = ctx.store.snapshot;
     return {
         resolve(name) {
             if (dataFirst && name in ctx.data)
                 return { value: ctx.data[name] };
-            if (name in scope)
-                return { value: scope[name] };
+            if (name in scope) {
+                const v = scope[name];
+                return v instanceof ScopeRef ? { value: ctx.store.get(v.path), statePath: v.path } : { value: v };
+            }
+            if (name === "locale")
+                return { value: ctx.store.get(LOCALE_PATH), statePath: LOCALE_PATH };
             if (name in stateKeys)
                 return { value: stateKeys[name], statePath: name };
             if (name in ctx.data)
                 return { value: ctx.data[name] };
-            // még nem létező állapot-kulcs: később beállítható, ezért követjük
+            // még nem létező állapot-kulcs: később beállítható, ezért követjük (strict módban figyelmeztet)
+            if (ctx.strict)
+                warnMissing(ctx, where, name, [...Object.keys(scope), ...Object.keys(stateKeys).filter((k) => !k.startsWith("$")), ...Object.keys(ctx.data), "locale"]);
             return { value: undefined, statePath: name };
         },
         read: deps ? (p) => void deps.add(p) : undefined,
+        missing: ctx.strict ? (key, candidates) => warnMissing(ctx, where, key, candidates, true) : undefined,
     };
+}
+/** Strict mód: elírt / ismeretlen név jelzése egyszer (útvonallal és javaslattal). */
+function warnMissing(ctx, where, name, candidates, isField = false) {
+    const id = `${where}|${name}`;
+    if (ctx.warned.has(id))
+        return;
+    ctx.warned.add(id);
+    const what = isField ? `ismeretlen mező: "${name}"` : `ismeretlen név: "${name}" (nincs az állapotban, az adatban és a hatókörben)`;
+    console.warn(`[createDOMBlocks] ${what}${(0,_errors__WEBPACK_IMPORTED_MODULE_7__.didYouMean)(name, candidates)}${where ? ` – ${where}` : ""}`);
+}
+/** Szerkezeti egyenlőség (JSON-szerű adatokra): az each ezzel ismeri fel a változatlan elemet. */
+function deepEqual(a, b) {
+    if (Object.is(a, b))
+        return true;
+    if (a === null || b === null || typeof a !== "object" || typeof b !== "object")
+        return false;
+    if (Array.isArray(a) !== Array.isArray(b))
+        return false;
+    const ka = Object.keys(a);
+    const kb = Object.keys(b);
+    if (ka.length !== kb.length)
+        return false;
+    return ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k]));
 }
 function evalValue(v, scope, ctx, deps, path) {
     if (typeof v === "string") {
         const dm = DATA_REF.exec(v);
         if (dm) {
             try {
-                return (0,_expr__WEBPACK_IMPORTED_MODULE_5__.evalExpr)((0,_expr__WEBPACK_IMPORTED_MODULE_5__.parseExpr)(dm[1]), makeEnv(scope, ctx, deps, true));
+                return (0,_expr__WEBPACK_IMPORTED_MODULE_5__.evalExpr)((0,_expr__WEBPACK_IMPORTED_MODULE_5__.parseExpr)(dm[1]), makeEnv(scope, ctx, deps, true, path));
             }
             catch (e) {
                 throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(e.message, path);
@@ -6889,7 +7484,7 @@ function evalValue(v, scope, ctx, deps, path) {
         if (!tpl)
             return v;
         try {
-            return (0,_expr__WEBPACK_IMPORTED_MODULE_5__.evalTemplate)(tpl, makeEnv(scope, ctx, deps));
+            return (0,_expr__WEBPACK_IMPORTED_MODULE_5__.evalTemplate)(tpl, makeEnv(scope, ctx, deps, false, path));
         }
         catch (e) {
             if (e instanceof _expr__WEBPACK_IMPORTED_MODULE_5__.ExprError)
@@ -6972,7 +7567,9 @@ function toCallback(spec, scope, ctx, path) {
             const handler = checkHandler(name, ctx, p);
             return (args) => {
                 const event = args[0] instanceof Event ? args[0] : undefined;
-                handler({ state: ctx.store, ui: ctx.ui, event, el: event?.currentTarget ?? null, args }, ...args);
+                // eseménynél a currentTarget, onMount-nál a felépült elem (az első argumentum)
+                const el = event?.currentTarget ?? (args[0] instanceof Element ? args[0] : null);
+                handler({ state: ctx.store, ui: ctx.ui, event, el, args }, ...args);
             };
         }
         if (item && typeof item === "object" && !Array.isArray(item)) {
@@ -7057,6 +7654,33 @@ function watch(deps, ctx, owner, fn, isStatic) {
     if (isStatic || deps.size === 0)
         return;
     owner.add(ctx.store.subscribe([...deps], fn));
+}
+/** Az `attrs` térkép ellenőrzése: térkép legyen, és ne tartalmazzon `on*` eseményattribútumot. */
+function attrEntries(value, path) {
+    if (typeof value !== "object" || value === null || Array.isArray(value))
+        throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError("az attrs térkép kell legyen", path);
+    const entries = Object.entries(value);
+    for (const [k] of entries) {
+        if (/^on/i.test(k))
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`eseménykezelő nem adható meg attribútumként: "${k}" (eseményhez "@kezelő" vagy művelet kell)`, `${path}.${k}`);
+    }
+    return entries;
+}
+/**
+ * Az `onMount` visszahívás ütemezése a beszúrás utánra (mikrofeladatként, amikor a csomópont már a helyén van).
+ * A visszaadott függvény meghívása után (a csomópont lebontásakor) már nem fut le.
+ */
+function scheduleMount(cb, el) {
+    if (!cb)
+        return () => { };
+    let alive = true;
+    queueMicrotask(() => {
+        if (alive)
+            cb(el);
+    });
+    return () => {
+        alive = false;
+    };
 }
 function renderNodes(list, env, parent, ref, path) {
     if (list === null || list === undefined)
@@ -7148,6 +7772,9 @@ function renderIf(obj, env, parent, ref, path) {
         },
     };
 }
+/** Az elem első / utolsó DOM-csomópontja (dinamikusan: egy újraépült komponens gyökere változhat). */
+const firstOf = (item) => item.mounted[0].first;
+const lastOf = (item) => item.mounted[item.mounted.length - 1].last;
 function renderEach(obj, env, parent, ref, path) {
     for (const k of Object.keys(obj)) {
         if (!["each", "do"].includes(k))
@@ -7160,6 +7787,7 @@ function renderEach(obj, env, parent, ref, path) {
     if (!("do" in obj))
         throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError('az each csomópontban hiányzik a "do" lista', `${path}.each`);
     const { ctx, scope } = env;
+    const store = ctx.store;
     const as = spec.as;
     const start = document.createComment("each");
     const end = document.createComment("/each");
@@ -7167,66 +7795,80 @@ function renderEach(obj, env, parent, ref, path) {
     parent.insertBefore(end, ref);
     let items = new Map();
     const deps = new Set();
+    // az elemek állapot-helye: $each.<n>.s<m>
+    ctx.counters.$each = (ctx.counters.$each ?? 0) + 1;
+    const base = `$each.e${ctx.counters.$each}`;
+    let slots = 0;
     const keyOf = (value, index) => {
         if (spec.key === undefined)
             return index;
         const k = evalValue(typeof spec.key === "string" && !spec.key.includes("${") ? `\${${spec.key}}` : spec.key, child(scope, { [as]: value, index }), ctx, null, `${path}.each.key`);
         return k;
     };
+    const removeItem = (item) => {
+        item.owner.dispose();
+        item.mounted.forEach((m) => m.dispose());
+        store.unset(item.slot);
+    };
     const draw = (d) => {
         const raw = evalValue(spec.in, scope, ctx, d, `${path}.each.in`);
         const list = Array.isArray(raw) ? raw : [];
         const next = new Map();
         const order = [];
+        /** a megmaradó, de megváltozott elemek: a rendezés után, egyetlen értesítéssel frissülnek helyben */
+        const changed = [];
         list.forEach((value, index) => {
             const key = keyOf(value, index);
             if (next.has(key))
                 throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`ismétlődő kulcs az each-ben: ${JSON.stringify(key)}`, `${path}.each`);
             const old = items.get(key);
             let item;
-            if (old && Object.is(old.value, value)) {
+            if (old) {
+                // azonos kulcs: az elem marad; ha az értéke (szerkezetileg) vagy a helye változott, helyben frissül
                 item = old;
                 items.delete(key);
+                if (!deepEqual(old.value, value) || old.index !== index) {
+                    item.value = value;
+                    item.index = index;
+                    changed.push(item);
+                }
             }
             else {
-                item = { key, value, owner: new Owner(), mounted: [], first: end, last: end };
-                item.mounted = []; // a tényleges felépítés a rendezés közben, a helyes pozícióban történik
+                item = { key, value, index, slot: `${base}.s${++slots}`, owner: new Owner(), mounted: [] };
             }
             next.set(key, item);
             order.push(item);
         });
         // a már nem szereplő elemek eltávolítása
-        for (const stale of items.values()) {
-            stale.owner.dispose();
-            stale.mounted.forEach((m) => m.dispose());
-        }
+        for (const stale of items.values())
+            removeItem(stale);
         // rendezés / felépítés
         let cursor = start.nextSibling ?? end;
-        order.forEach((item, index) => {
+        order.forEach((item) => {
             if (item.mounted.length === 0) {
-                const itemScope = child(scope, { [as]: item.value, index });
+                // az új elem helye (a set értesít, de erre az útvonalra még senki nem figyel)
+                store.set(item.slot, { v: item.value, i: item.index });
+                const itemScope = child(scope, { [as]: new ScopeRef(`${item.slot}.v`), index: new ScopeRef(`${item.slot}.i`) });
                 const before = cursor;
                 item.mounted = renderNodes(obj.do, { ...env, scope: itemScope, owner: item.owner }, parent, before, `${path}.do`);
-                if (item.mounted.length) {
-                    item.first = item.mounted[0].first;
-                    item.last = item.mounted[item.mounted.length - 1].last;
-                }
-                else {
-                    item.first = item.last = document.createComment("item");
-                    parent.insertBefore(item.first, before);
-                    item.mounted = [{ first: item.first, last: item.last, dispose: () => item.first.parentNode?.removeChild(item.first) }];
+                if (item.mounted.length === 0) {
+                    const marker = document.createComment("item");
+                    parent.insertBefore(marker, before);
+                    item.mounted = [{ first: marker, last: marker, dispose: () => marker.parentNode?.removeChild(marker) }];
                 }
             }
-            else if (item.first !== cursor) {
-                insertAll(nodesBetween(item.first, item.last), parent, cursor);
+            else if (firstOf(item) !== cursor) {
+                insertAll(nodesBetween(firstOf(item), lastOf(item)), parent, cursor);
             }
             else {
-                cursor = item.last.nextSibling ?? end;
+                cursor = lastOf(item).nextSibling ?? end;
                 return;
             }
-            cursor = item.last.nextSibling ?? end;
+            cursor = lastOf(item).nextSibling ?? end;
         });
         items = next;
+        if (changed.length)
+            store.batch(() => changed.forEach((item) => store.set(item.slot, { v: item.value, i: item.index })));
     };
     draw(deps);
     watch(deps, ctx, env.owner, () => draw(null), env.isStatic);
@@ -7234,15 +7876,22 @@ function renderEach(obj, env, parent, ref, path) {
         first: start,
         last: end,
         dispose: () => {
-            items.forEach((it) => {
-                it.owner.dispose();
-                it.mounted.forEach((m) => m.dispose());
-            });
+            items.forEach(removeItem);
+            items.clear();
             removeRange(start, end);
         },
     };
 }
 /* ----- saját részletek (define) ----- */
+/** Ha az érték egyetlen `${útvonal}` kifejezés, amely az állapotba mutat: hivatkozás rá; különben `undefined`. */
+function stateRefOf(value, scope, ctx, where) {
+    const tpl = template(value, where);
+    if (!tpl || !tpl.whole)
+        return undefined;
+    const node = tpl.parts[0].expr;
+    const statePath = (0,_expr__WEBPACK_IMPORTED_MODULE_5__.statePathOf)(node, makeEnv(scope, ctx, null, false, where));
+    return statePath === undefined ? undefined : new ScopeRef(statePath);
+}
 function renderDefine(sel, body, env, parent, ref, path) {
     const { ctx, scope } = env;
     const def = ctx.defs[sel.type];
@@ -7267,8 +7916,13 @@ function renderDefine(sel, body, env, parent, ref, path) {
     const draw = (d) => {
         clear();
         const vars = Object.create(null);
-        for (const p of def.params)
-            vars[p] = evalValue(given[p], scope, ctx, d, `${path}.${p}`);
+        for (const p of def.params) {
+            const where = `${path}.${p}`;
+            // egyszerű állapot-útvonal (pl. "${event}" egy each-elemből): hivatkozásként adjuk át, így a részlet
+            // a változáskor helyben frissül (nem rajzolódik újra); minden más érték egyszer kiértékelődik
+            const ref = typeof given[p] === "string" ? stateRefOf(given[p], scope, ctx, where) : undefined;
+            vars[p] = ref ?? evalValue(given[p], scope, ctx, d, where);
+        }
         current = renderNodes(def.body, { ctx, scope: vars, owner: inner, isStatic: env.isStatic }, parent, end, `${sel.type}.body`);
     };
     draw(deps);
@@ -7299,7 +7953,10 @@ function applyStyle(el, value) {
     }
 }
 function setAttr(el, name, value) {
-    if (value === false || value === null || value === undefined)
+    // az aria-* attribútumok "true" / "false" szöveget várnak (aria-pressed="false" mást jelent, mint a hiánya)
+    if (typeof value === "boolean" && /^aria-/i.test(name))
+        el.setAttribute(name, String(value));
+    else if (value === false || value === null || value === undefined)
         el.removeAttribute(name);
     else
         el.setAttribute(name, value === true ? "" : String(value));
@@ -7339,8 +7996,17 @@ function renderRaw(sel, body, env, parent, ref, path) {
         if (deps.size)
             dynamic.push({ deps, apply: () => void (el.className = compute(null)) });
     }
-    // szöveg: t (nyelvesített) / text / html
-    if (params.t !== undefined) {
+    // szöveg: t (nyelvesített; html: true mellett HTML-ként) / text / html
+    if (params.t !== undefined && params.html === true) {
+        const key = asText(params.t);
+        const args = params.args !== undefined ? evalValue(params.args, scope, ctx, null, `${path}.args`) : undefined;
+        const apply = (target) => void (target.innerHTML = (0,_i18n__WEBPACK_IMPORTED_MODULE_1__.t)(key, args));
+        apply(el);
+        (0,_i18n__WEBPACK_IMPORTED_MODULE_1__.watchLocale)(el, apply);
+    }
+    else if (params.t !== undefined) {
+        if (params.html !== undefined)
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError('a "t" mellett a "html" csak true lehet (a fordítás HTML-ként kerül be)', `${path}.html`);
         const args = params.args !== undefined ? evalValue(params.args, scope, ctx, null, `${path}.args`) : undefined;
         el.append((0,_dom__WEBPACK_IMPORTED_MODULE_0__.createDOMElem)({ tag: "span", attrs: { class: "spec-t", style: "display:contents" }, text: (0,_i18n__WEBPACK_IMPORTED_MODULE_1__.tr)(asText(params.t), args) }));
     }
@@ -7355,11 +8021,10 @@ function renderRaw(sel, body, env, parent, ref, path) {
     if (params.style !== undefined)
         bindProp(params.style, `${path}.style`, (v) => applyStyle(el, v));
     if (params.attrs !== undefined) {
-        if (typeof params.attrs !== "object" || params.attrs === null)
-            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError("az attrs térkép kell legyen", `${path}.attrs`);
-        for (const [k, v] of Object.entries(params.attrs))
+        for (const [k, v] of attrEntries(params.attrs, `${path}.attrs`))
             bindProp(v, `${path}.attrs.${k}`, (x) => setAttr(el, k, x));
     }
+    const onMount = params.onMount !== undefined ? toCallback(params.onMount, scope, ctx, `${path}.onMount`) : null;
     // események és egyéb attribútumok
     for (const [k, v] of Object.entries(params)) {
         if (RAW_RESERVED.has(k))
@@ -7386,10 +8051,12 @@ function renderRaw(sel, body, env, parent, ref, path) {
     // állapotfüggő tulajdonságok: helyben frissítés
     for (const d of dynamic)
         watch(d.deps, ctx, owner, d.apply, env.isStatic);
+    const cancelMount = scheduleMount(onMount, el);
     return {
         first: el,
         last: el,
         dispose: () => {
+            cancelMount();
             kids.forEach((k) => k.dispose());
             if (id)
                 ctx.byId.delete(id);
@@ -7418,8 +8085,8 @@ function renderComponent(def, sel, body, env, parent, ref, path) {
             throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`a(z) ${def.name} nem fogad szintet ("${def.name}(${sel.level})")`, path);
         raw.level = sel.level;
     }
-    // 2. ellenőrzés: ismert paraméterek
-    const special = new Set(["t", "args", "bind"]);
+    // 2. ellenőrzés: ismert paraméterek (a leíró saját kulcsai: t, args, bind, attrs, onMount)
+    const special = COMPONENT_SPECIAL;
     for (const k of Object.keys(raw)) {
         if (!def.params.has(k) && !special.has(k)) {
             throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`ismeretlen paraméter: "${k}"${(0,_errors__WEBPACK_IMPORTED_MODULE_7__.didYouMean)(k, [...def.params, ...special])}`, `${path}.${k}`);
@@ -7440,6 +8107,17 @@ function renderComponent(def, sel, body, env, parent, ref, path) {
         if (def.fns.has(k))
             callbacks[k] = toCallback(raw[k], scope, ctx, `${path}.${k}`);
     }
+    const onMount = raw.onMount !== undefined ? toCallback(raw.onMount, scope, ctx, `${path}.onMount`) : null;
+    const attrs = raw.attrs !== undefined ? attrEntries(raw.attrs, `${path}.attrs`) : [];
+    /** Az `attrs` a gyökérelemre kerül; állapotfüggő érték helyben frissül (nem épít újra). */
+    const applyAttrs = (el, owner) => {
+        for (const [k, v] of attrs) {
+            const where = `${path}.attrs.${k}`;
+            const deps = new Set();
+            setAttr(el, k, evalValue(v, scope, ctx, deps, where));
+            watch(deps, ctx, owner, () => setAttr(el, k, evalValue(v, scope, ctx, null, where)), env.isStatic);
+        }
+    };
     const slotParams = Object.keys(def.slots ?? {}).filter((k) => raw[k] !== undefined);
     const staticOwner = () => ({ ctx, scope, owner: new Owner(), isStatic: true });
     /** A paraméterek kiértékelése (a függőségek gyűjtésével); a gyerek-paraméterek nem értékek. */
@@ -7516,8 +8194,9 @@ function renderComponent(def, sel, body, env, parent, ref, path) {
                 throw e;
             throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`a(z) ${def.name} létrehozása nem sikerült: ${e.message}`, path);
         }
-        const portal = !!def.portal || el.parentNode !== ctx.scratch;
-        if (!portal)
+        // portál: a komponens máshová tette magát (modál, drawer); ha sehová (pl. Menu), a szokásos módon beszúrjuk
+        const portal = !!def.portal || (el.parentNode !== null && el.parentNode !== ctx.scratch);
+        if (el.parentNode === ctx.scratch)
             el.remove();
         // élő gyerekek a tárolókba
         for (const k of slotParams) {
@@ -7534,6 +8213,8 @@ function renderComponent(def, sel, body, env, parent, ref, path) {
             setupBind(el, def.bind, String(raw.bind), ctx, owner, `${path}.bind`);
         }
         register(ctx, finalId, el, path, explicit || typeof raw.id === "string");
+        applyAttrs(el, owner);
+        owner.add(scheduleMount(onMount, el));
         return { id: finalId, el, params: values, deps, owner, portal };
     };
     const deps0 = new Set();
@@ -7624,12 +8305,80 @@ function applyTheme(theme, ownerList) {
     document.head.appendChild(style);
     ownerList.push(() => style.remove());
 }
+/* ===== Származtatott állapot ===== */
+/**
+ * A `derive` szabályok bekötése: kezdeti számítás függőségi sorrendben, újraszámolás a forrás változásakor
+ * (csak szerkezeti változásnál ír), a számolt kulcsok írásvédelme, körkörös függés felismerése.
+ */
+function setupDerive(store, rules, initialState, cleanups) {
+    const keys = Object.keys(rules);
+    const derived = new Set(keys);
+    const head = (p) => (0,_store__WEBPACK_IMPORTED_MODULE_6__.normalizePath)(p).split(".")[0];
+    for (const k of keys) {
+        const r = rules[k];
+        const where = `derive.${k}`;
+        if (!r || !Array.isArray(r.deps) || typeof r.fn !== "function")
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError("a szabály { deps: [útvonalak], fn: (state) => érték } alakú legyen", where);
+        if (!/^[A-Za-z_]\w*$/.test(k) || k === "locale")
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`érvénytelen vagy foglalt név: "${k}"`, where);
+        if (k in initialState)
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`a "${k}" származtatott kulcs, nem lehet kezdőállapota (state)`, where);
+        if (r.deps.some((d) => head(d) === k))
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError("a szabály nem függhet saját magától", where);
+    }
+    // körkörös függés a származtatott kulcsok között → hiba; különben függőségi sorrend
+    const order = [];
+    const mark = new Map();
+    const visit = (k, trail) => {
+        if (mark.get(k) === "done")
+            return;
+        if (mark.get(k) === "visiting")
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`körkörös függés: ${[...trail, k].join(" → ")}`, `derive.${k}`);
+        mark.set(k, "visiting");
+        for (const d of rules[k].deps)
+            if (derived.has(head(d)))
+                visit(head(d), [...trail, k]);
+        mark.set(k, "done");
+        order.push(k);
+    };
+    keys.forEach((k) => visit(k, []));
+    let writing = false;
+    store.setGuard((p) => {
+        const k = head(p);
+        if (!writing && derived.has(k))
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`a "${k}" származtatott állapot (derive), kézzel nem írható; a forrását (${rules[k].deps.join(", ")}) módosítsd`, `state.${k}`);
+    });
+    cleanups.push(() => store.setGuard(null));
+    const compute = (k) => {
+        let next;
+        try {
+            next = rules[k].fn(store.snapshot);
+        }
+        catch (e) {
+            throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError(`a számítás hibát dobott: ${e.message}`, `derive.${k}`);
+        }
+        if (store.get(k) !== undefined && deepEqual(store.get(k), next))
+            return;
+        writing = true;
+        try {
+            store.set(k, next);
+        }
+        finally {
+            writing = false;
+        }
+    };
+    store.batch(() => order.forEach(compute));
+    for (const k of order)
+        cleanups.push(store.subscribe(rules[k].deps, () => compute(k)));
+}
 /* ===== Belépési pont ===== */
 /**
  * Oldal felépítése deklaratív leírásból (YAML szöveg vagy objektum).
  *
  * A leírás kulcsai: `ui` (a csomópontok listája), `state` (kezdőállapot), `messages` (nyelvi szövegek),
  * `theme` (CSS-változók), `define` (saját, paraméterezhető részletek).
+
+ * @group yaml
  */
 function buildUI(spec, options = {}) {
     const doc = typeof spec === "string" ? (0,_parseYaml__WEBPACK_IMPORTED_MODULE_4__.parseYaml)(spec) : spec;
@@ -7663,7 +8412,13 @@ function buildUI(spec, options = {}) {
         (0,_i18n__WEBPACK_IMPORTED_MODULE_1__.registerTranslations)(root.messages);
     if (root.theme && typeof root.theme === "object")
         applyTheme(root.theme, cleanups);
-    const store = new _store__WEBPACK_IMPORTED_MODULE_6__.Store({ ...(root.state ?? {}), ...(options.state ?? {}) });
+    const initialState = { ...(root.state ?? {}), ...(options.state ?? {}) };
+    if ("locale" in initialState)
+        throw new _errors__WEBPACK_IMPORTED_MODULE_7__.SpecError('a "locale" név foglalt (a kifejezésekben az aktuális nyelv), állapot-kulcsnak válassz másik nevet', "state.locale");
+    const store = new _store__WEBPACK_IMPORTED_MODULE_6__.Store({ ...initialState, [LOCALE_PATH]: (0,_i18n__WEBPACK_IMPORTED_MODULE_1__.getLocale)() });
+    cleanups.push((0,_i18n__WEBPACK_IMPORTED_MODULE_1__.onLocaleChange)((lang) => store.set(LOCALE_PATH, lang)));
+    if (options.derive)
+        setupDerive(store, options.derive, initialState, cleanups);
     const ctx = {
         store,
         data: { ...(root.data ?? {}), ...(options.data ?? {}) },
@@ -7672,6 +8427,8 @@ function buildUI(spec, options = {}) {
         byId: new Map(),
         counters: {},
         scratch: document.createElement("div"),
+        strict: !!options.strict,
+        warned: new Set(),
     };
     const rootOwner = new Owner();
     const ui = {
@@ -7708,9 +8465,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   didYouMean: () => (/* binding */ didYouMean),
 /* harmony export */   suggest: () => (/* binding */ suggest)
 /* harmony export */ });
-/** Hiba a deklaratív leíró feldolgozásakor, a leíró fájlbeli útvonalával (pl. `ui[2].Card.body[0]`). */
+/** Hiba a deklaratív leíró feldolgozásakor, a leíró fájlbeli útvonalával (pl. `ui[2].Card.body[0]`).
+ * @group yaml
+ */
 class SpecError extends Error {
-    constructor(message, path = "") {
+    constructor(message, 
+    /** A hiba helye a leírásban (pl. `ui[2].Card.body[0]`); üres, ha az egész leírásra vonatkozik */
+    path = "") {
         super(path ? `${path}: ${message}` : message);
         this.path = path;
         this.name = "SpecError";
@@ -7760,12 +8521,14 @@ function didYouMean(name, known) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EXPR_FUNCTION_NAMES: () => (/* binding */ EXPR_FUNCTION_NAMES),
 /* harmony export */   ExprError: () => (/* binding */ ExprError),
 /* harmony export */   compileTemplate: () => (/* binding */ compileTemplate),
 /* harmony export */   evalExpr: () => (/* binding */ evalExpr),
 /* harmony export */   evalTemplate: () => (/* binding */ evalTemplate),
 /* harmony export */   hasTemplate: () => (/* binding */ hasTemplate),
-/* harmony export */   parseExpr: () => (/* binding */ parseExpr)
+/* harmony export */   parseExpr: () => (/* binding */ parseExpr),
+/* harmony export */   statePathOf: () => (/* binding */ statePathOf)
 /* harmony export */ });
 /**
  * `eval`-mentes kifejezés-értelmező a `${...}` sablonokhoz.
@@ -7982,6 +8745,8 @@ const FUNCTIONS = {
     str: (v) => (v === null || v === undefined ? "" : String(v)),
     plural: (n, one, other) => (num(n) === 1 ? one : other),
 };
+/** A kifejezésekben hívható függvények nevei (a dokumentáció a src/spec/keywords.json-ból írja le őket). */
+const EXPR_FUNCTION_NAMES = Object.keys(FUNCTIONS);
 /* ===== Kiértékelés ===== */
 const truthy = (v) => !!v;
 function evalRef(node, env) {
@@ -7994,6 +8759,9 @@ function evalRef(node, env) {
             const o = evalRef(node.obj, env);
             if (FORBIDDEN.has(node.key))
                 return { value: undefined };
+            if (env.missing && o.value !== null && typeof o.value === "object" && !Array.isArray(o.value) && !(node.key in o.value)) {
+                env.missing(node.key, Object.keys(o.value));
+            }
             const v = o.value !== null && o.value !== undefined ? o.value[node.key] : undefined;
             return { value: v, path: o.path !== undefined ? `${o.path}.${node.key}` : undefined };
         }
@@ -8070,6 +8838,17 @@ function evalNode(node, env) {
 /** Kifejezés kiértékelése a megadott környezetben. */
 function evalExpr(node, env) {
     return evalNode(node, env);
+}
+/**
+ * Ha a kifejezés egy egyszerű állapot-útvonal (`a`, `a.b.c`, indexelés és függvény nélkül), az útvonal az
+ * állapotban; különben `undefined`. A `define` paraméterei így hivatkozásként adhatók át (helyben frissülnek).
+ */
+function statePathOf(node, env) {
+    if (node.t !== "id" && node.t !== "member")
+        return undefined;
+    if (node.t === "member" && node.obj.t !== "id" && node.obj.t !== "member")
+        return undefined;
+    return evalRef(node, env).path;
 }
 /** Egy `${...}` záró `}` helye (beágyazott zárójelek és idézőjelek figyelembevételével); -1, ha nincs. */
 function findClose(s, from) {
@@ -8249,6 +9028,8 @@ __webpack_require__.r(__webpack_exports__);
  * - a leírást tartalmazó `<script type="text/yaml" id="...">` elem azonosítója `#id` alakban
  *   (ez `file://` alól is működik, ellentétben a `fetch`-csel),
  * - már beolvasott objektum.
+
+ * @group yaml
  */
 function mountYaml(target, source, options = {}) {
     let spec = source;
@@ -8275,7 +9056,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   YamlError: () => (/* binding */ YamlError),
 /* harmony export */   parseYaml: () => (/* binding */ parseYaml)
 /* harmony export */ });
-/**
+/*
  * Függőségmentes YAML-részhalmaz parser a deklaratív oldalleíróhoz.
  *
  * Támogatott: behúzásalapú térkép és lista (a lista a kulccsal azonos behúzással is), skalárok
@@ -8286,8 +9067,17 @@ __webpack_require__.r(__webpack_exports__);
  * Nem támogatott (hibát dob): horgonyok és aliasok (`&a`, `*a`), címkék (`!tag`), több dokumentum,
  * tabulátor behúzás, többsoros sima (idézőjel nélküli) skalár.
  */
+/**
+ * A YAML-részhalmaz értelmezésének hibája; az üzenet tartalmazza a sorszámot.
+ *
+ * @group yaml
+ */
 class YamlError extends Error {
-    constructor(message, line, column = 1) {
+    constructor(message, 
+    /** A hibás sor száma (1-től) */
+    line, 
+    /** A hibás oszlop (1-től) */
+    column = 1) {
         super(`YAML hiba (${line}. sor): ${message}`);
         this.line = line;
         this.column = column;
@@ -8832,7 +9622,9 @@ class Parser {
         return body.length ? text + "\n" : "";
     }
 }
-/** YAML (részhalmaz) szöveg → JavaScript érték. Hiba esetén `YamlError` sorszámmal. */
+/** YAML (részhalmaz) szöveg → JavaScript érték. Hiba esetén `YamlError` sorszámmal.
+ * @group yaml
+ */
 function parseYaml(source) {
     return new Parser(source).parse();
 }
@@ -8868,6 +9660,12 @@ const ADAPTERS = {
     UnorderedList: (p) => _index__WEBPACK_IMPORTED_MODULE_0__.createUnorderedList((p.items ?? []).map(String), p),
     OrderedList: (p) => _index__WEBPACK_IMPORTED_MODULE_0__.createOrderedList((p.items ?? []).map(String), p),
     Table: (p) => _index__WEBPACK_IMPORTED_MODULE_0__.createTable(p.data ?? [], p),
+    // a createMenu nem fogad szülőt (a body-ba kerülne): itt a megadott szülőbe tesszük
+    Menu: (p) => {
+        const el = _index__WEBPACK_IMPORTED_MODULE_0__.createMenu(p);
+        p.parent.appendChild(el);
+        return el;
+    },
     Modal: (p) => _index__WEBPACK_IMPORTED_MODULE_0__.createModal({ modalTitle: p.title ?? p.modalTitle ?? "", body: slotNode }, { okAction: p.ok, cancelAction: p.cancel, closeAction: p.close }, p),
 };
 const SCALAR_TARGETS = ["text", "title", "message", "label", "labelText"];
@@ -8944,17 +9742,24 @@ function checkKeys(keys) {
         if (FORBIDDEN.has(k))
             throw new Error(`Tiltott állapot-kulcs: ${k}`);
 }
+/**
+ * Útvonal-alapú állapottár a deklaratív leíróhoz (a `buildUI` által visszaadott `ui.state` is ez). Az útvonal pontokkal és indexekkel írható (`a.b`, `a[0].c`).
+ *
+ * @group yaml
+ */
 class Store {
     constructor(initial = {}) {
         this.subs = new Set();
         this.batchDepth = 0;
         this.pending = new Set();
+        this.guard = null;
         this.data = JSON.parse(JSON.stringify(initial ?? {}));
     }
     /** Teljes állapot (másolat nélkül; ne módosítsd). */
     get snapshot() {
         return this.data;
     }
+    /** Érték kiolvasása útvonal alapján (`a.b`, `a[0].c`); nem létező útvonalnál `undefined`. */
     get(path) {
         let cur = this.data;
         for (const k of split(path)) {
@@ -8970,6 +9775,7 @@ class Store {
         if (keys.length === 0)
             throw new Error("Az állapot gyökere nem írható felül");
         checkKeys(keys);
+        this.guard?.(normalizePath(path));
         if (Object.is(this.get(path), value) && (value === null || typeof value !== "object"))
             return;
         const update = (node, i) => {
@@ -8982,12 +9788,37 @@ class Store {
         this.data = update(this.data, 0);
         this.notify(normalizePath(path));
     }
+    /** Írás-ellenőrző: minden `set` előtt meghívódik az útvonallal, és hibát dobhat (pl. a származtatott kulcsok védelme). */
+    setGuard(guard) {
+        this.guard = guard;
+    }
+    /** Egy kulcs eltávolítása értesítés nélkül (belső takarításhoz: már senki nem figyeli). */
+    unset(path) {
+        const keys = split(path);
+        if (keys.length === 0)
+            return;
+        checkKeys(keys);
+        const remove = (node, i) => {
+            if (node === null || typeof node !== "object")
+                return node;
+            const copy = Array.isArray(node) ? [...node] : { ...node };
+            if (i === keys.length - 1)
+                delete copy[keys[i]];
+            else
+                copy[keys[i]] = remove(copy[keys[i]], i + 1);
+            return copy;
+        };
+        this.data = remove(this.data, 0);
+    }
+    /** Logikai érték megfordítása. */
     toggle(path) {
         this.set(path, !this.get(path));
     }
+    /** Szám növelése (alapból 1-gyel; a nem szám érték 0-nak számít). */
     inc(path, by = 1) {
         this.set(path, (Number(this.get(path)) || 0) + by);
     }
+    /** Elem hozzáfűzése egy listához (új listát állít be; ha nincs lista, egyelemű lesz). */
     push(path, value) {
         const cur = this.get(path);
         this.set(path, Array.isArray(cur) ? [...cur, value] : [value]);
@@ -9037,6 +9868,157 @@ function overlaps(watched, changed) {
 
 /***/ },
 
+/***/ "./src/spec/stringifyYaml.ts"
+/*!***********************************!*\
+  !*** ./src/spec/stringifyYaml.ts ***!
+  \***********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   stringifyYaml: () => (/* binding */ stringifyYaml)
+/* harmony export */ });
+/**
+ * JavaScript érték → olvasható YAML (a `parseYaml` által visszaolvasható részhalmaz).
+ *
+ * Blokk-forma, 2 szóköz behúzás; a rövid, egyszerű tömbök és térképek egysoros (flow) formában kerülnek ki,
+ * a többsoros szövegek `|` blokk-szövegként. A `undefined` és a függvény értékű mezők kimaradnak.
+ */
+const RESERVED = /^(null|true|false|~|yes|no|on|off)$/i;
+const NUMBER_LIKE = /^[-+]?(\d[\d_]*\.?\d*|\.\d+)([eE][-+]?\d+)?$/;
+/** Kell-e idézőjel egy szöveghez, hogy a YAML visszaolvasva ugyanaz a szöveg legyen. */
+function needsQuotes(s) {
+    if (s === "" || s !== s.trim())
+        return true;
+    if (RESERVED.test(s) || NUMBER_LIKE.test(s) || /^0\d/.test(s))
+        return true;
+    if (/^[-?:,[\]{}#&*!|>'"%@`]/.test(s) && !/^-[A-Za-z0-9]/.test(s))
+        return true;
+    if (/^-(\s|$)/.test(s))
+        return true;
+    if (/: |:$| #|\t/.test(s) || s.includes("${") || s.includes("\n"))
+        return true;
+    return false;
+}
+const quote = (s) => JSON.stringify(s);
+const scalar = (v) => {
+    if (v === null)
+        return "null";
+    if (typeof v === "string")
+        return needsQuotes(v) ? quote(v) : v;
+    return String(v);
+};
+const key = (k) => (needsQuotes(k) || /[:#]/.test(k) ? quote(k) : k);
+const isScalar = (v) => v === null || ["string", "number", "boolean"].includes(typeof v);
+const isPlainObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const clean = (o) => Object.entries(o).filter(([, v]) => v !== undefined && typeof v !== "function");
+/** Egysoros (flow) alak, ha csak skalárokat / egyszerű beágyazást tartalmaz; különben `null`. */
+function flow(v, limit) {
+    if (isScalar(v))
+        return typeof v === "string" && v.includes("\n") ? null : scalar(v);
+    if (Array.isArray(v)) {
+        const parts = v.map((x) => flow(x, limit));
+        if (parts.some((p) => p === null))
+            return null;
+        const s = `[${parts.join(", ")}]`;
+        return s.length <= limit ? s : null;
+    }
+    if (isPlainObject(v)) {
+        const entries = clean(v);
+        const parts = entries.map(([k, x]) => {
+            const f = flow(x, limit);
+            return f === null ? null : `${key(k)}: ${f}`;
+        });
+        if (parts.some((p) => p === null))
+            return null;
+        const s = entries.length ? `{ ${parts.join(", ")} }` : "{}";
+        return s.length <= limit ? s : null;
+    }
+    return null;
+}
+function emit(value, level, o, out, prefix) {
+    const pad = " ".repeat(level * o.indent);
+    if (Array.isArray(value)) {
+        if (value.length === 0) {
+            out.push(`${pad}${prefix}[]`);
+            return;
+        }
+        value.forEach((item, i) => {
+            const lead = i === 0 ? prefix : "";
+            emitListItem(item, level, o, out, i === 0 ? pad + lead : pad);
+        });
+        return;
+    }
+    if (isPlainObject(value)) {
+        const entries = clean(value);
+        if (entries.length === 0) {
+            out.push(`${pad}${prefix}{}`);
+            return;
+        }
+        entries.forEach(([k, v], i) => emitEntry(k, v, level, o, out, i === 0 ? prefix : ""));
+        return;
+    }
+    out.push(`${pad}${prefix}${scalar(value)}`);
+}
+function emitListItem(item, level, o, out, pad) {
+    const dash = "- ";
+    if (isScalar(item) && !(typeof item === "string" && item.includes("\n"))) {
+        out.push(`${pad}${dash}${scalar(item)}`);
+        return;
+    }
+    const f = flow(item, o.flowLimit);
+    if (f !== null) {
+        out.push(`${pad}${dash}${f}`);
+        return;
+    }
+    if (typeof item === "string") {
+        out.push(`${pad}${dash}|`);
+        item.replace(/\n$/, "").split("\n").forEach((l) => out.push(`${pad}${" ".repeat(o.indent)}${l}`));
+        return;
+    }
+    // beágyazott térkép / lista: az első sor a "- " után, a többi a tartalom oszlopához igazítva
+    const inner = [];
+    emit(item, level + 1, o, inner, "");
+    if (inner.length === 0) {
+        out.push(`${pad}${dash.trimEnd()}`);
+        return;
+    }
+    const childPad = " ".repeat((level + 1) * o.indent);
+    inner[0] = `${pad}${dash}${inner[0].slice(childPad.length)}`;
+    out.push(...inner);
+}
+function emitEntry(k, v, level, o, out, prefix) {
+    const pad = " ".repeat(level * o.indent);
+    const head = `${pad}${prefix}${key(k)}:`;
+    if (typeof v === "string" && v.includes("\n")) {
+        out.push(`${head} |${v.endsWith("\n") ? "" : "-"}`);
+        v.replace(/\n$/, "").split("\n").forEach((l) => out.push(`${pad}${" ".repeat(o.indent)}${l}`));
+        return;
+    }
+    const f = flow(v, o.flowLimit);
+    if (f !== null) {
+        out.push(`${head} ${f}`);
+        return;
+    }
+    out.push(head);
+    if (Array.isArray(v) || isPlainObject(v))
+        emit(v, level + 1, o, out, "");
+}
+/** JavaScript érték → YAML szöveg (záró sortöréssel).
+ * @group yaml
+ */
+function stringifyYaml(value, options = {}) {
+    const o = { flowLimit: options.flowLimit ?? 72, indent: 2 };
+    const out = [];
+    if (isScalar(value) && !(typeof value === "string" && value.includes("\n")))
+        return scalar(value) + "\n";
+    emit(value, 0, o, out, "");
+    return out.join("\n") + "\n";
+}
+
+
+/***/ },
+
 /***/ "./src/utils.ts"
 /*!**********************!*\
   !*** ./src/utils.ts ***!
@@ -9081,6 +10063,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 function u(n){return n.split("-").map((e,t)=>t>0?e.charAt(0).toUpperCase()+e.slice(1):e).join("")}function d(n){return n==null?[]:Array.isArray(n)?n:[n]}function f(n,e=!1){let t={\u00E1:"a",\u00E9:"e",\u00ED:"i",\u00F3:"o",\u00F6:"o",\u0151:"o",\u00FA:"u",\u00FC:"u",\u0171:"u",\u00C1:"A",\u00C9:"E",\u00CD:"I",\u00D3:"O",\u00D6:"O",\u0150:"O",\u00DA:"U",\u00DC:"U",\u0170:"U",\u00E0:"a",\u00E8:"e",\u00EC:"i",\u00F2:"o",\u00F9:"u",\u00E2:"a",\u00EA:"e",\u00EE:"i",\u00F4:"o",\u00FB:"u",\u0103:"a",\u0115:"e",\u012D:"i",\u014F:"o",\u016D:"u",\u0101:"a",\u0113:"e",\u012B:"i",\u014D:"o",\u016B:"u",\u01CE:"a",\u011B:"e",\u01D0:"i",\u01D2:"o",\u01D4:"u",\u00E4:"a",\u00EB:"e",\u00EF:"i",\u00E5:"a",\u00F8:"o",\u00E3:"a",\u00F5:"o",\u00E6:"ae",\u00E7:"c",\u011F:"g",\u0142:"l",\u00F1:"n",\u0111:"d",\u00DF:"ss",\u010F:"d",\u0165:"t",\u0148:"n",\u0159:"r",\u0161:"s",\u017E:"z",\u0158:"R",\u0160:"S",\u017D:"Z",\u00C7:"C",\u015E:"S",\u011E:"G",\u0141:"L",\u00D1:"N",\u0110:"D",\u013E:"l",\u0155:"r",\u013A:"l"},r=n;for(let[i,o]of Object.entries(t))r=r.split(i).join(o);return e?r.toLowerCase():r}var v=["class","id"];function y(n){if(n instanceof HTMLElement)return n;let e=null;return n.charAt(0)==="#"||n.charAt(0)==="."?e=document.querySelector(n):e=document.querySelector(`#${n}`)||document.querySelector(`.${n}`)||document.querySelector(n),e||(console.warn(`[DOMElemJS] Parent element not found for selector: "${n}". Falling back to document.body.`),document.body)}function g(n,e,t){for(let r of d(e))for(let[i,o]of Object.entries(r))if(o!=null)if(i==="checked")n.checked=!!o;else if(i==="dataset"&&typeof o=="object"&&!Array.isArray(o))Object.assign(n.dataset,o);else{let a=(Array.isArray(o)?o:[o]).map(c=>t&&v.includes(i)?f(String(c)):String(c));n.setAttribute(i,a.join(" "))}}function b(n,e){d(e).map(r=>typeof r=="object"&&r!==null?Object.entries(r).map(([i,o])=>`${i}: ${o}`).join("; "):d(r).join("; ")).join("; ").split(";").filter(Boolean).forEach(r=>{let i=r.indexOf(":");if(i===-1)return;let o=r.slice(0,i).trim(),l=r.slice(i+1).trim();if(o){let a=u(o);n.style[a]=l}})}function M(n,e){for(let t of e)t instanceof HTMLElement?n.appendChild(t):n.appendChild(m(t))}function O(n,e){for(let t of d(e))t?.event&&t?.cb&&n.addEventListener(t.event,t.cb)}function m(n){let{tag:e,content:t,text:r,attrs:i,style:o,children:l,parent:a,handleEvent:c,append:h=!0,stripDiacritics:E=!0}=n;t&&r&&console.warn(`[DOMElemJS] Both "content" and "text" provided for <${e}>. "text" takes precedence \u2014 "content" will be ignored.`);let s=document.createElement(e);return r?s.textContent=r:t&&(s.innerHTML=t),i&&g(s,i,E),o&&b(s,o),l&&M(s,l),c&&O(s,c),h&&(a?y(a):document.body).appendChild(s),s}var p=class{constructor(e){this._listeners=new Map;if(this.options=e,this.elem=m(e),e.handleEvent){let t=Array.isArray(e.handleEvent)?e.handleEvent:[e.handleEvent];for(let r of t)this._trackListener(r.event,r.cb)}}addEventListener(e,t){return this.elem.addEventListener(e,t),this._trackListener(e,t),this}removeEventListener(e,t){return this.elem.removeEventListener(e,t),this._untrackListener(e,t),this}removeAllListeners(){for(let[e,t]of this._listeners)for(let r of t)this.elem.removeEventListener(e,r);this._listeners.clear()}_trackListener(e,t){this._listeners.has(e)||this._listeners.set(e,new Set),this._listeners.get(e).add(t)}_untrackListener(e,t){this._listeners.get(e)?.delete(t)}};var L=["a","abbr","address","area","article","aside","audio","b","base","bdi","bdo","blockquote","body","br","button","canvas","caption","cite","code","col","colgroup","data","datalist","dd","del","details","dfn","dialog","div","dl","dt","em","embed","fieldset","figcaption","figure","footer","form","h1","h2","h3","h4","h5","h6","head","header","hr","html","i","iframe","img","input","ins","kbd","label","legend","li","link","main","map","mark","meta","meter","nav","noscript","object","ol","optgroup","option","output","p","param","picture","pre","progress","q","rp","rt","ruby","s","samp","script","section","select","small","source","span","strong","style","sub","summary","sup","svg","table","tbody","td","template","textarea","tfoot","th","thead","time","title","tr","track","u","ul","video","wbr"];
 //# sourceMappingURL=index.js.map
+
+/***/ },
+
+/***/ "./src/spec/keywords.json"
+/*!********************************!*\
+  !*** ./src/spec/keywords.json ***!
+  \********************************/
+(module) {
+
+module.exports = /*#__PURE__*/JSON.parse('{"$comment":"A YAML leíró foglalt kulcsszavai, műveletei, függvényei és beépített változói: a builder (build.ts), a kifejezés-értelmező (expr.ts), a JSON Schema (scripts/spec-meta.mjs) és a dokumentáció (yaml.html referencia) is ebből olvas. Új kulcsszó felvétele: ide és a megvalósításba; a test/spec-keywords.test.ts ellenőrzi az egyezést.","node":{"text":{"on":["raw"],"summary":"A nyers elem szövege; <code>${...}</code> sablon is lehet.","example":"p: { text: \\"Szia, ${name}!\\" }"},"html":{"on":["raw"],"summary":"HTML-tartalom (csak megbízható szöveg). A <code>t</code> mellett <code>true</code> érték: a fordítás HTML-ként kerül be.","example":"span: { t: logo, html: true }"},"t":{"on":["raw","component"],"summary":"Nyelvi kulcs: a szöveg a nyelvi katalógusból jön, és nyelvváltáskor frissül.","example":"Button: { t: form.save }"},"args":{"on":["raw","component"],"summary":"A nyelvi szöveg paraméterei (<code>{n}</code> helyőrzőkhöz).","example":"Paragraph: { t: items.count, args: { n: 3 } }"},"children":{"on":["raw"],"summary":"A nyers elem gyerek-csomópontjai (a lista érték ugyanezt jelenti).","example":"div: { class: row, children: [ { span: a } ] }"},"style":{"on":["raw"],"summary":"Stílus szövegként vagy térképként (a camelCase kulcsok és a <code>--változók</code> is működnek).","example":"div: { style: { gap: 0.5rem } }"},"class":{"on":["raw"],"summary":"További osztályok a kulcsban megadottak mellé; <code>${...}</code> sablon is lehet.","example":"li: { class: \\"${done ? \'kesz\' : \'\'}\\", text: Teendő }"},"attrs":{"on":["raw","component"],"summary":"Attribútumok a csomópont gyökérelemén (<code>data-*</code>, <code>aria-*</code>, tesztazonosítók). Az állapotfüggő érték helyben frissül; <code>on*</code> attribútum nem adható meg, eseményhez <code>\\"@kezelő\\"</code> kell.","example":"Button: { text: Küldés, attrs: { data-testid: send, aria-label: Üzenet küldése } }"},"bind":{"on":["raw","component"],"summary":"Kétirányú kötés egy állapot-kulcshoz (beviteli elemeken és komponenseken).","example":"TextInput: { bind: name }"},"onMount":{"on":["raw","component"],"summary":"Kezelő vagy művelet a csomópont felépülése után (a kezelő <code>el</code> mezője a felépült elem). Komponens újraépülésekor és az <code>each</code> minden új elemére újra lefut.","example":"div#lista: { onMount: \\"@animate\\", children: [] }"}},"structure":{"each":{"summary":"Ismétlés: <code>{ in: lista, as: név, key: azonosító }</code> és <code>do:</code> a csomópontokkal. A <code>key</code> alapján a változatlan elemek megmaradnak.","example":"each: { in: \\"${todos}\\", as: todo, key: todo.id }"},"if":{"summary":"Feltétel: a <code>then:</code> vagy az <code>else:</code> ág épül fel, az érték változásakor újra.","example":"if: \\"${admin}\\""},"define":{"summary":"Felső szintű kulcs: saját, paraméterezhető részletek (<code>{ Név: { params: [...], body: [...] } }</code>), nagybetűs névvel.","example":"define: { Stat: { params: [label], body: [ { span: \\"${label}\\" } ] } }"}},"actions":{"set":{"summary":"Állapot-kulcsok beállítása.","example":"click: { set: { open: false } }"},"toggle":{"summary":"Logikai érték(ek) megfordítása.","example":"click: { toggle: open }"},"inc":{"summary":"Szám növelése (alapból 1-gyel).","example":"click: { inc: { n: 10 } }"},"push":{"summary":"Elem hozzáfűzése egy listához.","example":"click: { push: { log: \\"n=${n}\\" } }"},"open":{"summary":"Modal vagy Drawer megnyitása azonosító alapján.","example":"click: { open: settings }"},"close":{"summary":"Modal vagy Drawer bezárása azonosító alapján.","example":"click: { close: settings }"}},"functions":{"len":{"summary":"Szöveg vagy lista hossza, objektum kulcsainak száma.","example":"${len(todos)}"},"upper":{"summary":"Nagybetűs szöveg.","example":"${upper(name)}"},"lower":{"summary":"Kisbetűs szöveg.","example":"${lower(name)}"},"trim":{"summary":"Szóközök levágása a szöveg elejéről és végéről.","example":"${trim(query)}"},"join":{"summary":"Lista elemeinek összefűzése (alapból vesszővel).","example":"${join(tags, \' · \')}"},"round":{"summary":"Kerekítés adott tizedesjegyre.","example":"${round(price, 2)}"},"min":{"summary":"A legkisebb szám.","example":"${min(n, 10)}"},"max":{"summary":"A legnagyobb szám.","example":"${max(n, 0)}"},"str":{"summary":"Szöveggé alakítás (null / undefined → üres).","example":"${str(count)}"},"plural":{"summary":"Egyes vagy többes alak a szám alapján.","example":"${plural(n, \'elem\', \'elem\')}"}},"variables":{"index":{"summary":"Az <code>each</code> aktuális elemének sorszáma (0-tól).","example":"${index + 1}"},"locale":{"summary":"Az aktuális nyelv kódja; nyelvváltáskor a rá épülő kifejezések frissülnek. Foglalt név: állapot-kulcs nem lehet.","example":"${project.desc[locale]}"}}}');
 
 /***/ },
 

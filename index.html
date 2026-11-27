@@ -52,10 +52,15 @@
       AZ OLDAL SZERKEZETE (createDOMBlocks YAML leíró)
 
       Olvasási útmutató
-      - Kisbetűs név (header, div, span, a ...) = nyers HTML elem, nagybetűs (Card, Button, Gantt ...) = könyvtári komponens.
+      - Kisbetűs név (header, div, span, a ...) = nyers HTML elem, nagybetűs (Card, Button, Gantt ...) = könyvtári komponens
+        vagy a lenti "Saját részletek" egyike.
       - A "Típus#azonosító.osztály" kulcs a csomópont neve; az érték a paraméterei vagy a gyerekei.
+        Gyerekek: rövid lista forma (- div: [...]), a "children:" csak akkor, ha az elemnek attribútuma is van.
       - ${...} kifejezés: az állapotból (state) vagy az adatokból (data) olvas, az állapot változásakor magától frissül.
+        A nézetlogika (melyik osztály, melyik felirat) a js/derive.js-ben van, itt csak megjelenítünk.
       - "@név": eseménykezelő a js/app.js `handlers` térképéből.  $név: a js/app.js `data` objektumának eleme.
+      - Ellenőrzés: node ../createDOMBlocks/scripts/validate-spec.mjs index.html#page --lib vendor/createDOMBlocks.js --strict
+        (a böngészőben: ?debug az URL-ben, a konzol jelzi az elírt neveket).
 
       Az állapot (state) elemei
         Forrás (a felhasználó műveletei írják):
@@ -65,10 +70,11 @@
           selectedId      a kiválasztott esemény azonosítója
           theme           "light" vagy "dark"
           active          { versenyAzonosító: igaz/hamis }, a versenykapcsolók állása
-        Származtatott (js/derive.js számolja a fentiekből, ezeket csak olvassuk):
-          themeLabel, todayInRange, competitions[], timelineRows[], events[], listSubtitle,
-          selectedEvent, competitionInfos[], noEvents, noCompetitionInfo, whatsNew
-      Az adatok (data): icons, downloads[], timelineSettings, todayFull, todayLegend.
+          whatsNew        az újdonságok ablak tartalma (induláskor számolt)
+        Származtatott (js/derive.js DERIVED, a könyvtár számolja a forrásból; kézzel nem írható):
+          themeLabel, menuButton, todayInRange, competitions[], timelineRows[], selectedEvent, selectedStatus,
+          events[], timeFilterButtons, competitionInfos[], detailsToggle
+      Az adatok (data): icons, downloads[], workshopProjects[], timelineSettings, todayFull, todayLegend.
     -->
     <script type="text/yaml" id="page">
 # yaml-language-server: $schema=vendor/createDOMBlocks.schema.json
@@ -88,7 +94,44 @@ define:
               aria-hidden: "true"
           - span.cmp-icontext-text: "${text}"
 
-  # Letölthető dokumentumok listája (workshop dokumentumok): cím, leírás, méret, megnézés és letöltés gomb
+  # „Eltérés a korábbi információtól” jelvény; a tooltip a korábbi információ (billentyűzettel is elérhető)
+  DiscrepancyBadge:
+    params: [note]
+    body:
+      - span.badge.cmp-tag.is-warn:
+          text: "⚠ Eltérés a korábbi információtól"
+          title: "${note}"
+          tabindex: 0
+          style: "width:fit-content"
+
+  # „Naptárba” gomb: a naptár menüt nyitja az eseményhez (Google, Outlook, .ics)
+  CalendarButton:
+    params: [eventId, buttonClass, emojiClass]
+    body:
+      - button:
+          class: "${buttonClass}"
+          data-event-id: "${eventId}"
+          click: "@openCalendarMenu"
+          children:
+            - span:
+                class: "${emojiClass}"
+                text: "📅 "
+            - span: "Naptárba"
+
+  # Külső hivatkozás új lapon, a külső link ikonnal
+  ExternalLink:
+    params: [href, text, linkClass]
+    body:
+      - a:
+          class: "${linkClass}"
+          href: "${href}"
+          target: _blank
+          rel: "noopener noreferrer"
+          text: "${text}"
+          children:
+            - span.cmp-ext: { html: $icons.external }
+
+  # Letölthető dokumentumok listája: cím, (leírás,) méret, megnézés és letöltés gomb
   DocumentList:
     params: [documents]
     body:
@@ -103,7 +146,9 @@ define:
                       style: "min-width:0"
                       children:
                         - span.cmp-doc-title: "${file.title}"
-                        - span.cmp-doc-desc: "${file.description}"
+                        - if: "${file.description}"
+                          then:
+                            - span.cmp-doc-desc: "${file.description}"
                         - span.cmp-doc-size: "${file.sizeText}"
                   - div.cmp-doc-actions:
                       - a.link.cmp-icon-btn:
@@ -119,6 +164,31 @@ define:
                           title: "Letöltés"
                           aria-label: "Letöltés: ${file.title}"
                           html: $icons.download
+
+  # Egy versenykapcsoló kártya: bárhová kattintva vált, a kapcsoló maga is működik
+  CompetitionSwitchCard:
+    params: [competition]
+    body:
+      - div:
+          style: "${competition.colorStyle}"
+          data-competition-id: "${competition.id}"
+          click: "@competitionCardClick"
+          children:
+            - Card#competition-card-${competition.id}:
+                class: "${competition.cssClass}"
+                title: "${competition.name}"
+                body:
+                  - Paragraph: "${competition.targetGroup}"
+                  - Checkbox#competition-switch-${competition.id}:
+                      labelText: "${competition.name} ki/bekapcsolása"
+                      checked: "${competition.active}"
+                      onChange: "@competitionSwitchChanged"
+                footer:
+                  - span.cmp-filter-org:
+                      title: "${competition.organizer}"
+                      children:
+                        - IconText: { icon: "📍", text: "${competition.organizer}" }
+                  - span.cmp-filter-count: "${competition.upcomingText}"
 
   # Egy esemény részletei: az oldalsó panelben és a felugró ablakban is ez jelenik meg.
   EventDetails:
@@ -170,11 +240,7 @@ define:
                     - Paragraph.cmp-note: "⏱ A befejezés időpontja nem ismert, a naptárban 1,5 órás becslés szerepel."
                 - if: "${event.hasDiscrepancy}"
                   then:
-                    - span.badge.cmp-tag.is-warn:
-                        text: "⚠ Eltérés a korábbi információtól"
-                        title: "${event.discrepancyNote}"
-                        tabindex: 0
-                        style: "width:fit-content"
+                    - DiscrepancyBadge: { note: "${event.discrepancyNote}" }
 
                 # Leírás
                 - div:
@@ -186,25 +252,199 @@ define:
                   then:
                     - div:
                         - Title(5).cmp-label: "Dokumentumok"
-                        - DocumentList:
-                            documents: "${event.documents}"
+                        - DocumentList: { documents: "${event.documents}" }
 
                 # Gombok: hivatkozás és naptár
                 - if: "${event.hasLink}"
                   then:
-                    - a.link.cmp-cta.is-solid:
+                    - ExternalLink:
                         href: "${event.linkUrl}"
-                        target: _blank
-                        rel: "noopener noreferrer"
                         text: "${event.linkLabel}"
-                        children:
-                          - span.cmp-ext: { html: $icons.external }
+                        linkClass: "link cmp-cta is-solid"
                 - if: "${event.canAddToCalendar}"
                   then:
-                    - button.btn.cmp-cta:
-                        text: "📅 Naptárba"
-                        data-event-id: "${event.id}"
-                        click: "@openCalendarMenu"
+                    - CalendarButton: { eventId: "${event.id}", buttonClass: "btn cmp-cta", emojiClass: "" }
+
+  # Egy elem az időrendi listában: kattintásra ez lesz a kiválasztott esemény
+  EventListItem:
+    params: [event]
+    body:
+      - div:
+          class: "${event.cssClass}"
+          style: "${event.colorStyle}"
+          click:
+            set:
+              selectedId: "${event.id}"
+          children:
+
+            # Dátumdoboz, címkék, cím és leírás
+            - div.cmp-item-main:
+                - div:
+                    class: "${event.dateBoxClass}"
+                    children:
+                      - span.d: "${event.date}"
+                      - if: "${event.hasTime}"
+                        then:
+                          - span.t: "${event.time}"
+                      - span.y: "${event.year}"
+                - div.cmp-item-body:
+                    - div.cmp-tags:
+                        - span.badge.cmp-tag: "${event.competitionName}"
+                        - if: "${event.isFinal}"
+                          then:
+                            - span.badge.cmp-tag.is-final: "🏆 DÖNTŐ"
+                        - if: "${event.hasDiscrepancy}"
+                          then:
+                            - DiscrepancyBadge: { note: "${event.discrepancyNote}" }
+                    - Title(4).cmp-item-title: "${event.title}"
+                    - Paragraph.cmp-item-desc: "${event.description}"
+
+            # Jobb oldali oszlop: állapot, helyszín, hivatkozás, naptár
+            - div.cmp-item-side:
+                - span:
+                    class: "${event.statusClass}"
+                    text: "${event.statusText}"
+                - div.cmp-item-side-right:
+                    - span.cmp-loc:
+                        - IconText: { icon: "📍", text: "${event.location}" }
+                    - div.cmp-item-links:
+                        - if: "${event.hasLink}"
+                          then:
+                            - a.link.cmp-mini:
+                                href: "${event.linkUrl}"
+                                target: _blank
+                                rel: "noopener noreferrer"
+                                click: "@stopPropagation"
+                                children:
+                                  - span.cmp-emoji: "🔗 "
+                                  - span: "${event.linkLabel}"
+                        - if: "${event.canAddToCalendar}"
+                          then:
+                            - CalendarButton: { eventId: "${event.id}", buttonClass: "btn cmp-mini", emojiClass: "cmp-emoji" }
+
+  # Egy versenykiírás-kártya: színes fejléc, kiknek szól, csapatok, kategóriák / téma, fordulók, díjazás, linkek
+  CompetitionInfoCard:
+    params: [info]
+    body:
+      - div:
+          style: "${info.colorStyle}"
+          children:
+            - Card.cmp-info:
+                body:
+
+                  # Színes fejléc: verseny, szervező, cím
+                  - div.cmp-info-head:
+                      - span.cmp-info-kicker: "${info.competitionName}"
+                      - Title(3): "${info.name}"
+                      - div.cmp-info-meta:
+                          - IconText: { icon: "🏛️", text: "${info.organizer}" }
+                      - div.cmp-info-meta:
+                          - IconText: { icon: "📍", text: "${info.address}" }
+
+                  # Tartalom
+                  - div.cmp-info-content:
+                      - div:
+                          - Title(4).cmp-label: "Kiknek szól & feltételek"
+                          - Paragraph.cmp-block-text: "${info.participants}"
+
+                      - if: "${info.hasTeams}"
+                        then:
+                          - div.cmp-teams:
+                              - Title(4).cmp-label: "${info.teamsTitle}"
+                              - each:
+                                  in: "${info.teams}"
+                                  as: team
+                                  key: team.name
+                                do:
+                                  - TeamRow: { team: "${team}" }
+
+                      - if: "${info.hasCategories}"
+                        then:
+                          - div:
+                              - Title(4).cmp-label: "6 versenykategória"
+                              - UnorderedList:
+                                  items: "${info.categories}"
+                                  class: "cmp-bullets is-plain"
+
+                      - if: "${info.hasTopic}"
+                        then:
+                          - div:
+                              - Title(4).cmp-label: "Téma és feladatok"
+                              - Paragraph.cmp-block-text: "${info.topic}"
+
+                      - div:
+                          - Title(4).cmp-label: "Fordulók és dátumok"
+                          - UnorderedList:
+                              items: "${info.rounds}"
+                              class: "cmp-bullets"
+
+                      - div:
+                          - Title(4).cmp-label: "Díjazás"
+                          - Paragraph.cmp-block-text: "${info.prizes}"
+
+                # Lábléc: hivatkozások és elérhetőségek
+                footer:
+                  - each:
+                      in: "${info.links}"
+                      as: link
+                      key: link.url
+                    do:
+                      - ExternalLink: { href: "${link.url}", text: "${link.label}", linkClass: "${link.cssClass}" }
+                  - Paragraph.cmp-contacts: "${info.contacts}"
+
+  # Egy csapat a versenykiírásban: logó, név, létszám, évfolyam
+  TeamRow:
+    params: [team]
+    body:
+      - div.cmp-team:
+          - if: "${team.logo}"
+            then:
+              - div.cmp-team-logo:
+                  - img.cmp-logo.is-sm:
+                      src: "${team.logo}"
+                      alt: "${team.name} csapat logója"
+                      width: 40
+                      height: 40
+          - div.cmp-team-text:
+              - div.cmp-team-line:
+                  - strong: "${team.name}"
+                  - span.badge.cmp-tag: "${team.size}"
+              - div:
+                  - span.badge.cmp-tag.is-neutral: "${team.grade}"
+
+  # Egy Workshop projekt kártya: csapat, összefoglaló, a workshop eseménye és a dokumentumok
+  WorkshopProjectCard:
+    params: [project]
+    body:
+      - div:
+          style: "${project.colorStyle}"
+          children:
+            - Card.cmp-dl.cmp-project:
+                body:
+                  - div.cmp-project-head:
+                      - img.cmp-logo:
+                          src: "${project.logo}"
+                          alt: "${project.team} csapat logója"
+                          width: 56
+                          height: 56
+                      - div:
+                          style: "min-width:0"
+                          children:
+                            - Title(3).cmp-project-title: "${project.title}"
+                            - div.cmp-project-team:
+                                - Badge.cmp-tag.is-lg: "${project.team}"
+                                - span.cmp-hint: "${project.teamInfo}"
+                  - Paragraph.cmp-text: "${project.summary}"
+                  - p.cmp-hint:
+                      - span: "Workshop: "
+                      - button.btn.cmp-textlink:
+                          text: "${project.dateText}"
+                          data-event-id: "${project.eventId}"
+                          click: "@openProjectEvent"
+                  # A dokumentumok doboza a kártya aljára igazodik
+                  - div.cmp-project-docs:
+                      - Title(5).cmp-label: "Letölthető dokumentumok"
+                      - DocumentList: { documents: "${project.documents}" }
 
 
 # ---------------------------------------------------------------------------
@@ -228,14 +468,14 @@ ui:
           # Hamburger gomb (csak mobilon látszik)
           - button#menu-toggle-button.btn.cmp-menu-btn:
               aria-controls: header-controls
-              aria-expanded: "${menuOpen ? 'true' : 'false'}"
-              aria-label: "${menuOpen ? 'Menü bezárása' : 'Menü megnyitása'}"
-              html: "${menuOpen ? icons.close : icons.menu}"
+              aria-expanded: "${menuOpen}"
+              aria-label: "${menuButton.ariaLabel}"
+              html: "${menuButton.icon}"
               click:
                 toggle: menuOpen
 
           - div#header-controls.cmp-controls:
-              class: "${menuOpen ? 'is-open' : ''}"
+              class: "${menuButton.controlsClass}"
               children:
                 - Badge#today-badge.cmp-today-badge: "Mai nap: ${todayFull}"
                 - Button#theme-toggle-button.cmp-theme-btn:
@@ -253,28 +493,7 @@ ui:
                 as: competition
                 key: competition.id
               do:
-                - div:
-                    style: "${competition.colorStyle}"
-                    data-competition-id: "${competition.id}"
-                    click: "@competitionCardClick"
-                    children:
-                      - Card#competition-card-${competition.id}:
-                          class: "${competition.cssClass}"
-                          title: "${competition.name}"
-                          body:
-                            - Paragraph: "${competition.targetGroup}"
-                            - Checkbox#competition-switch-${competition.id}:
-                                labelText: "${competition.name} ki/bekapcsolása"
-                                checked: "${competition.active}"
-                                onChange: "@competitionSwitchChanged"
-                          footer:
-                            - span.cmp-filter-org:
-                                title: "${competition.organizer}"
-                                children:
-                                  - IconText:
-                                      icon: "📍"
-                                      text: "${competition.organizer}"
-                            - span.cmp-filter-count: "${competition.upcomingText}"
+                - CompetitionSwitchCard: { competition: "${competition}" }
 
       # ===== 2. Közös idővonal (Gantt) =====
       - section.cmp-panel:
@@ -323,13 +542,12 @@ ui:
               - div.cmp-aside-head:
                   - Title(3).cmp-aside-title: "Kiválasztott esemény"
                   - Badge#selected-event-status:
-                      text: "${selectedEvent ? selectedEvent.statusText : 'Részletek'}"
-                      class: "${selectedEvent ? selectedEvent.statusClass : 'badge cmp-pill'}"
+                      text: "${selectedStatus.text}"
+                      class: "${selectedStatus.cssClass}"
               - div#selected-event-panel:
                   - if: "${selectedEvent}"
                     then:
-                      - EventDetails:
-                          event: "${selectedEvent}"
+                      - EventDetails: { event: "${selectedEvent}" }
                     else:
                       - Paragraph.cmp-hint: "Válassz ki egy eseményt az idővonalon vagy a listából!"
 
@@ -338,97 +556,34 @@ ui:
               - div.cmp-list-head:
                   - div:
                       - Title(3).cmp-section-title: "Időrendi teendők és dátumok"
-                      - Paragraph.cmp-hint: "${listSubtitle}"
+                      - Paragraph.cmp-hint: "${len(events)} megjelenített esemény időrendi sorrendben"
                   - div.cmp-segment:
                       role: group
                       aria-label: "Időszűrő"
                       children:
                         - Button#time-filter-all:
                             text: "Összes"
-                            class: "cmp-seg-btn ${timeFilter == 'all' ? 'is-active' : ''}"
-                            click:
-                              set:
-                                timeFilter: all
+                            class: "${timeFilterButtons.allClass}"
+                            attrs: { aria-pressed: "${timeFilter == 'all'}" }
+                            click: { set: { timeFilter: all } }
                         - Button#time-filter-upcoming:
                             text: "Csak hátralévő"
-                            class: "cmp-seg-btn ${timeFilter == 'upcoming' ? 'is-active' : ''}"
-                            click:
-                              set:
-                                timeFilter: upcoming
+                            class: "${timeFilterButtons.upcomingClass}"
+                            attrs: { aria-pressed: "${timeFilter == 'upcoming'}" }
+                            click: { set: { timeFilter: upcoming } }
 
               - div#event-list.cmp-list:
-                  - if: "${noEvents}"
+                  - if: "${len(events) == 0}"
                     then:
                       - div.cmp-empty:
                           - strong: "Nincs megjeleníthető esemény a jelenlegi szűréssel."
                           - span: "Kapcsold be a versenyeket fent, vagy válts az „Összes” nézetre."
-
                   - each:
                       in: "${events}"
                       as: event
                       key: event.id
                     do:
-                      - div:
-                          class: "${event.cssClass}"
-                          style: "${event.colorStyle}"
-                          click:
-                            set:
-                              selectedId: "${event.id}"
-                          children:
-
-                            # Dátumdoboz, címkék, cím és leírás
-                            - div.cmp-item-main:
-                                - div:
-                                    class: "${event.dateBoxClass}"
-                                    children:
-                                      - span.d: "${event.date}"
-                                      - if: "${event.hasTime}"
-                                        then:
-                                          - span.t: "${event.time}"
-                                      - span.y: "${event.year}"
-                                - div.cmp-item-body:
-                                    - div.cmp-tags:
-                                        - span.badge.cmp-tag: "${event.competitionName}"
-                                        - if: "${event.isFinal}"
-                                          then:
-                                            - span.badge.cmp-tag.is-final: "🏆 DÖNTŐ"
-                                        - if: "${event.hasDiscrepancy}"
-                                          then:
-                                            - span.badge.cmp-tag.is-warn:
-                                                text: "⚠ Eltérés a korábbi információtól"
-                                                title: "${event.discrepancyNote}"
-                                    - Title(4).cmp-item-title: "${event.title}"
-                                    - Paragraph.cmp-item-desc: "${event.description}"
-
-                            # Jobb oldali oszlop: állapot, helyszín, hivatkozás, naptár
-                            - div.cmp-item-side:
-                                - span:
-                                    class: "${event.statusClass}"
-                                    text: "${event.statusText}"
-                                - div.cmp-item-side-right:
-                                    - span.cmp-loc:
-                                        - IconText:
-                                            icon: "📍"
-                                            text: "${event.location}"
-                                    - div.cmp-item-links:
-                                        - if: "${event.hasLink}"
-                                          then:
-                                            - a.link.cmp-mini:
-                                                href: "${event.linkUrl}"
-                                                target: _blank
-                                                rel: "noopener noreferrer"
-                                                click: "@stopPropagation"
-                                                children:
-                                                  - span.cmp-emoji: "🔗 "
-                                                  - span: "${event.linkLabel}"
-                                        - if: "${event.canAddToCalendar}"
-                                          then:
-                                            - button.btn.cmp-mini:
-                                                data-event-id: "${event.id}"
-                                                click: "@openCalendarMenu"
-                                                children:
-                                                  - span.cmp-emoji: "📅 "
-                                                  - span: "Naptárba"
+                      - EventListItem: { event: "${event}" }
 
       # ===== 4. Versenykiírások (összecsukható) =====
       - section.cmp-panel:
@@ -439,116 +594,25 @@ ui:
                     - Title(2).cmp-h2.cmp-h2-lg: "Versenykiírások, Feltételek és Linkek"
                     - Paragraph.cmp-hint: "A bekapcsolt versenyek részletes kiírása, kategóriái, díjazása és hivatalos elérhetőségei"
                 - Button#details-toggle-button:
-                    text: "${detailsOpen ? 'Részletek elrejtése' : 'Részletek megjelenítése'}"
-                    class: "cmp-toggle-btn ${detailsOpen ? '' : 'is-closed'}"
-                    click:
-                      toggle: detailsOpen
+                    text: "${detailsToggle.text}"
+                    class: "${detailsToggle.cssClass}"
+                    attrs: { aria-expanded: "${detailsOpen}", aria-controls: competition-infos }
+                    click: { toggle: detailsOpen }
 
             - div#competition-infos.cmp-info-grid:
                 hidden: "${!detailsOpen}"
                 children:
-                  - if: "${noCompetitionInfo}"
+                  - if: "${len(competitionInfos) == 0}"
                     then:
                       - div.cmp-empty:
                           - strong: "Nincs megjeleníthető versenykiírás."
                           - span: "Kapcsold be a versenyeket az oldal tetején a részletes kiírások megtekintéséhez!"
-
                   - each:
                       in: "${competitionInfos}"
                       as: info
                       key: info.id
                     do:
-                      - div:
-                          style: "${info.colorStyle}"
-                          children:
-                            - Card.cmp-info:
-                                body:
-
-                                  # Színes fejléc: verseny, szervező, cím
-                                  - div.cmp-info-head:
-                                      - span.cmp-info-kicker: "${info.competitionName}"
-                                      - Title(3): "${info.name}"
-                                      - div.cmp-info-meta:
-                                          - IconText:
-                                              icon: "🏛️"
-                                              text: "${info.organizer}"
-                                      - div.cmp-info-meta:
-                                          - IconText:
-                                              icon: "📍"
-                                              text: "${info.address}"
-
-                                  # Tartalom: kiknek szól, csapataink, kategóriák / téma, fordulók, díjazás
-                                  - div.cmp-info-content:
-                                      - div:
-                                          - Title(4).cmp-label: "Kiknek szól & feltételek"
-                                          - Paragraph.cmp-block-text: "${info.participants}"
-
-                                      - if: "${info.hasTeams}"
-                                        then:
-                                          - div.cmp-teams:
-                                              - Title(4).cmp-label: "${info.teamsTitle}"
-                                              - each:
-                                                  in: "${info.teams}"
-                                                  as: team
-                                                  key: team.name
-                                                do:
-                                                  - div.cmp-team:
-                                                      - if: "${team.logo}"
-                                                        then:
-                                                          - div.cmp-team-logo:
-                                                              - img.cmp-logo.is-sm:
-                                                                  src: "${team.logo}"
-                                                                  alt: "${team.name} csapat logója"
-                                                                  width: 40
-                                                                  height: 40
-                                                      - div.cmp-team-text:
-                                                          - div.cmp-team-line:
-                                                              - strong: "${team.name}"
-                                                              - span.badge.cmp-tag: "${team.size}"
-                                                          - div:
-                                                              - span.badge.cmp-tag.is-neutral: "${team.grade}"
-
-                                      - if: "${info.hasCategories}"
-                                        then:
-                                          - div:
-                                              - Title(4).cmp-label: "6 versenykategória"
-                                              - UnorderedList:
-                                                  items: "${info.categories}"
-                                                  class: "cmp-bullets is-plain"
-
-                                      - if: "${info.hasTopic}"
-                                        then:
-                                          - div:
-                                              - Title(4).cmp-label: "Téma és feladatok"
-                                              - Paragraph.cmp-block-text: "${info.topic}"
-
-                                      - div:
-                                          - Title(4).cmp-label: "Fordulók és dátumok"
-                                          - UnorderedList:
-                                              items: "${info.rounds}"
-                                              class: "cmp-bullets"
-
-                                      - div:
-                                          - Title(4).cmp-label: "Díjazás"
-                                          - Paragraph.cmp-block-text: "${info.prizes}"
-
-                                # Lábléc: hivatkozások és elérhetőségek
-                                footer:
-                                  - each:
-                                      in: "${info.links}"
-                                      as: link
-                                      key: link.url
-                                    do:
-                                      - a:
-                                          class: "link ${link.cssClass}"
-                                          href: "${link.url}"
-                                          target: _blank
-                                          rel: "noopener noreferrer"
-                                          text: "${link.icon} ${link.label}"
-                                          children:
-                                            - span.cmp-ext:
-                                                html: $icons.external
-                                  - Paragraph.cmp-contacts: "${info.contacts}"
+                      - CompetitionInfoCard: { info: "${info}" }
 
       # ===== 5. Letölthető dokumentumok (js/downloads.js, a pdf-intake skill generálja) =====
       - section:
@@ -568,34 +632,7 @@ ui:
                           - Card.cmp-dl:
                               title: "${group.name}"
                               body:
-                                - each:
-                                    in: "${group.documents}"
-                                    as: file
-                                    key: file.href
-                                  do:
-                                    - div.cmp-doc:
-                                        - div:
-                                            style: "min-width:0"
-                                            children:
-                                              - span.cmp-doc-title: "${file.title}"
-                                              - if: "${file.description}"
-                                                then:
-                                                  - span.cmp-doc-desc: "${file.description}"
-                                              - span.cmp-doc-size: "PDF, ${file.sizeKb} KB"
-                                        - div.cmp-doc-actions:
-                                            - a.link.cmp-icon-btn:
-                                                href: "${file.href}"
-                                                target: _blank
-                                                rel: "noopener noreferrer"
-                                                title: "Megnézés"
-                                                aria-label: "Megnézés: ${file.title}"
-                                                html: $icons.eye
-                                            - a.link.cmp-icon-btn:
-                                                href: "${file.href}"
-                                                download: ""
-                                                title: "Letöltés"
-                                                aria-label: "Letöltés: ${file.title}"
-                                                html: $icons.download
+                                - DocumentList: { documents: "${group.documents}" }
 
       # ===== 6. Workshop projektek (js/data.js WORKSHOP_PROJECTS) =====
       - section:
@@ -609,36 +646,7 @@ ui:
                     as: project
                     key: project.id
                   do:
-                    - div:
-                        style: "${project.colorStyle}"
-                        children:
-                          - Card.cmp-dl.cmp-project:
-                              body:
-                                - div.cmp-project-head:
-                                    - img.cmp-logo:
-                                        src: "${project.logo}"
-                                        alt: "${project.team} csapat logója"
-                                        width: 56
-                                        height: 56
-                                    - div:
-                                        style: "min-width:0"
-                                        children:
-                                          - Title(3).cmp-project-title: "${project.title}"
-                                          - div.cmp-project-team:
-                                              - Badge.cmp-tag.is-lg: "${project.team}"
-                                              - span.cmp-hint: "${project.teamInfo}"
-                                - Paragraph.cmp-text: "${project.summary}"
-                                - p.cmp-hint:
-                                    - span: "Workshop: "
-                                    - button.btn.cmp-textlink:
-                                        text: "${project.dateText}"
-                                        data-event-id: "${project.eventId}"
-                                        click: "@openProjectEvent"
-                                # A dokumentumok doboza a kártya aljára igazodik
-                                - div.cmp-project-docs:
-                                    - Title(5).cmp-label: "Letölthető dokumentumok"
-                                    - DocumentList:
-                                        documents: "${project.documents}"
+                    - WorkshopProjectCard: { project: "${project}" }
 
   # ===== Lábléc =====
   - footer.cmp-footer: "Összesített verseny-idővonal • Radnóti HACK & CODE • Neumann János Informatikai Verseny • Árpád-kupa"
@@ -653,8 +661,7 @@ ui:
       closeOnBackdrop: true
       closeOnEscape: true
       body:
-        - EventDetails:
-            event: "${selectedEvent}"
+        - EventDetails: { event: "${selectedEvent}" }
 
   # Újdonságok: a látogató által még nem látott változások
   - Modal#whats-new-modal:

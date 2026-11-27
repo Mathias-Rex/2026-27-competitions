@@ -1,6 +1,7 @@
 /*
  * Indítás és eseménykezelők. A felület szerkezetét az index.html YAML leírása adja (createDOMBlocks buildUI),
- * a származtatott adatokat a derive.js számolja, ez a fájl a forrás-állapotot és a kezelőket köti össze.
+ * a származtatott adatokat a derive.js szabályai (DERIVED) alapján a könyvtár számolja, ez a fájl a forrás-állapotot,
+ * a kezelőket és a mentést köti össze. Fejlesztéshez: ?debug az URL-ben (a leíró elírt neveit a konzol jelzi).
  */
 
 const STATE_KEY = 'competitionsUiState';
@@ -24,7 +25,6 @@ function saveSource(state) {
         localStorage.setItem(STATE_KEY, JSON.stringify({
             active: state.get('active'),
             timeFilter: state.get('timeFilter'),
-            isDetailsSectionOpen: state.get('detailsOpen'),
             detailsOpen: state.get('detailsOpen')
         }));
     } catch (e) { /* localStorage nem elérhető */ }
@@ -41,18 +41,7 @@ function hasSavedTheme() {
     try { const t = localStorage.getItem('theme'); return t === 'dark' || t === 'light'; } catch (e) { return false; }
 }
 
-// A forrás-állapot kulcsai, amelyek változásakor a származtatott adatok újraszámolódnak
-const SOURCE_KEYS = ['active', 'timeFilter', 'selectedId', 'theme'];
-
-function sourceOf(state) {
-    return {
-        active: state.get('active'),
-        timeFilter: state.get('timeFilter'),
-        selectedId: state.get('selectedId'),
-        theme: state.get('theme')
-    };
-}
-
+// A versenyek `active` jelzője a segédfüggvényeknek (pl. pickDefaultSelectedEvent); a nézet az állapotból dolgozik
 function syncActiveFlags(active) {
     competitions.forEach(c => { c.active = !!active[c.id]; });
 }
@@ -63,13 +52,12 @@ function startApp() {
     competitions.forEach(c => { active[c.id] = typeof saved.active[c.id] === 'boolean' ? saved.active[c.id] : c.active; });
     syncActiveFlags(active);
 
-    const source = { active, timeFilter: saved.timeFilter, selectedId: pickDefaultSelectedEvent(), theme: currentTheme() };
     const wide = window.innerWidth >= 1024;
 
     // a hivatkozott adatok (a YAML-ben $név vagy ${név})
     const data = {
         icons: ICONS,
-        downloads: DOWNLOADS.map(group => ({ ...group, colorStyle: `--c-color:${group.color}` })),
+        downloads: downloadGroups(),
         workshopProjects: workshopProjectCards(),
         timelineSettings: {
             monthWidth: wide ? 353 : 260,
@@ -124,39 +112,32 @@ function startApp() {
         }
     };
 
-    const page = document.getElementById('page').textContent;
-    const ui = B.buildUI(page, {
-        parent: 'app',
+    const ui = B.mountYaml('app', '#page', {
         handlers,
         data,
+        // a forrás-állapot; a származtatott kulcsokat (DERIVED, js/derive.js) a könyvtár számolja belőle
         state: {
             menuOpen: false,
             detailsOpen: saved.detailsOpen,
-            ...source,
-            ...derive(source),
+            active,
+            timeFilter: saved.timeFilter,
+            selectedId: pickDefaultSelectedEvent(),
+            theme: currentTheme(),
             whatsNew: whatsNewData()
-        }
+        },
+        derive: DERIVED,
+        strict: /[?&]debug\b/.test(location.search)
     });
     window.ui = ui;
 
     const state = ui.state;
-    let syncing = false;
-    state.subscribe(SOURCE_KEYS, () => {
-        if (syncing) return;
-        syncing = true;
-        try {
-            syncActiveFlags(state.get('active'));
-            // ha a kiválasztott esemény versenye kikapcsolt, választunk egy aktívat
-            const found = findEventById(state.get('selectedId'));
-            if (!found || !found.comp.active) state.set('selectedId', pickDefaultSelectedEvent());
-            const next = derive(sourceOf(state), state.snapshot);
-            state.batch(() => Object.entries(next).forEach(([k, v]) => state.set(k, v)));
-            saveSource(state);
-        } finally {
-            syncing = false;
-        }
+    // versenykapcsoló: a segédek jelzői, és ha a kiválasztott esemény versenye kikapcsolt, választunk egy aktívat
+    state.subscribe(['active'], () => {
+        syncActiveFlags(state.get('active'));
+        const found = findEventById(state.get('selectedId'));
+        if (!found || !found.comp.active) state.set('selectedId', pickDefaultSelectedEvent());
     });
-    state.subscribe(['detailsOpen'], () => saveSource(state));
+    state.subscribe(['active', 'timeFilter', 'detailsOpen'], () => saveSource(state));
 
     if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {

@@ -13,14 +13,24 @@ Egyetlen oldalas, statikus weboldal (`index.html` + `css/` + `js/` + `vendor/`, 
   - `changelog.js`: az újdonságok ablak szövegei (verziózva),
   - `helpers.js`: a könyvtár (`B`), témasegédek (`isDark`, `cc`, `compVars`), dátum- és eseménysegédek,
   - `calendar.js`: naptár-adatok (Google, Outlook, `.ics`) és az eltérés-tooltip szövege,
-  - `derive.js`: a nézet számára származtatott adatok (`derive`): a forrás-állapotból (versenykapcsolók, időszűrő, kiválasztott esemény, téma) kész szövegek és listák; a listaelemek azonossága megmarad, ha a tartalom nem változott,
+  - `derive.js`: a nézet számára származtatott adatok: a `DERIVED` szabályok (createDOMBlocks `derive` beállítás: kulcs → `{ deps, fn }`) a forrás-állapotból (versenykapcsolók, időszűrő, kiválasztott esemény, menü, téma) kész szövegeket, listákat és CSS-osztályokat számolnak; a könyvtár a forrás változásakor újraszámol, csak szerkezeti változásnál ír, a listaelemek helyben frissülnek. A nézetlogika (melyik osztály, melyik felirat) ide kerül, nem a YAML-be,
   - `icons.js`: az SVG ikonok, `calendar-menu.js`: a „Naptárba” menü,
-  - `app.js`: a forrás-állapot (`ui.state`), az eseménykezelők, a mentés (localStorage) és az indítás (csak egyszer fut).
+  - `app.js`: a forrás-állapot (`ui.state`), az eseménykezelők, a mentés (localStorage) és az indítás (csak egyszer fut). A `?debug` URL-paraméter bekapcsolja a leíró strict módját (a konzol jelzi az elírt neveket / mezőket).
 - `img/`: a csapatok logói (a `js/data.js` `ourTeams[].logo` és `WORKSHOP_PROJECTS[].logo` mezője hivatkozza).
 - `inputs/`: új PDF-ek érkezési helye (feldolgozás után kiürül, nem verziókezelt).
 - `data/`: a PDF-ekből készült Markdownok.
 - `downloads/`: a feldolgozott PDF-ek, az oldalról letölthetők (publikus).
 - `.claude/skills/pdf-intake/`: a PDF-feldolgozó skill és szkriptje.
+
+## Ellenőrzés
+
+A YAML vagy a JS módosítása után futtasd (a createDOMBlocks a szomszédos mappában):
+
+```bash
+node ../createDOMBlocks/scripts/validate-spec.mjs index.html --run --strict
+```
+
+Ez a teljes oldalt futtatja jsdom-ban a saját szkriptjeivel (`?debug` módban), és hibát ad szkripthibára, elírt névre / mezőre (javaslattal) vagy üres oldalra. Ha csak a YAML szerkezetét nézed: `node ../createDOMBlocks/scripts/validate-spec.mjs index.html#page --lib vendor/createDOMBlocks.js` (ez a származtatott állapot nélkül épít, ezért a `--run` a teljes ellenőrzés).
 
 ## Szabályok
 
