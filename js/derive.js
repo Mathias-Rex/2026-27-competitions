@@ -170,6 +170,8 @@ function workshopProjectCards() {
         logo: project.logo,
         teamInfo: project.teamInfo,
         summary: project.summary,
+        hasGame: !!project.gameUrl,
+        gameUrl: project.gameUrl || '',
         eventId: project.eventId,
         dateText: project.date,
         documents: project.docs.map(documentRow)

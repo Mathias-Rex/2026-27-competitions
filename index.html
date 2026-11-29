@@ -628,6 +628,14 @@ ui:
                                               - Badge.cmp-tag.is-lg: "${project.team}"
                                               - span.cmp-hint: "${project.teamInfo}"
                                 - Paragraph.cmp-text: "${project.summary}"
+                                - if: "${project.hasGame}"
+                                  then:
+                                    - p:
+                                        - a.link.cmp-cta.is-solid:
+                                            href: "${project.gameUrl}"
+                                            target: _blank
+                                            rel: "noopener noreferrer"
+                                            text: "🎮 Az elkészült játék megnyitása"
                                 - p.cmp-hint:
                                     - span: "Workshop: "
                                     - button.btn.cmp-textlink:
