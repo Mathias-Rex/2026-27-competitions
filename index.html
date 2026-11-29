@@ -489,6 +489,11 @@ ui:
                     text: "${themeLabel}"
                     click: "@toggleTheme"
 
+  # ===== Nyitóvideó: hang nélkül, automatikusan indul; a ?ver=1 a gyorsítótárazás verziója (változásnál növeld) =====
+  - section.cmp-hero:
+      aria-label: "Nyitóvideó"
+      html: '<video class="cmp-hero-video" src="video/intro.mp4?ver=1" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>'
+
   - main.cmp-main:
 
       # ===== 1. Versenykapcsolók: kattintásra be- és kikapcsolják a versenyt =====

@@ -96,6 +96,10 @@ body {
 }
 @media (min-width: 1024px) { .cmp-title { font-size: 1.125rem; } .cmp-header-inner { padding-inline: 2rem; } }
 
+/* ===== Nyitóvideó ===== */
+.cmp-hero { background: #000; line-height: 0; }
+.cmp-hero-video { display: block; width: 100%; max-width: 80rem; max-height: 60vh; margin: 0 auto; object-fit: cover; aspect-ratio: 16 / 9; }
+
 /* ===== Elrendezés ===== */
 .cmp-main { flex: 1; width: 100%; max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
 @media (min-width: 640px) { .cmp-main { padding-inline: 1.5rem; } }

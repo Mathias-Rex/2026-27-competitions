@@ -13,6 +13,13 @@
  */
 const CHANGELOG = [
     {
+        version: '1.3.0',
+        date: '2026. nov. 29.',
+        items: [
+            'Az oldal tetején rövid nyitóvideó fut hang nélkül, automatikusan.'
+        ]
+    },
+    {
         version: '1.2.1',
         date: '2026. nov. 26.',
         items: [
