@@ -44,7 +44,8 @@ const WORKSHOP_PROJECTS = [
         teamInfo: '7. osztály, 3 fős csapat',
         eventId: 'radnoti-ws1',
         date: '2026. nov. 28., 9:00–16:00',
-        summary: 'Egy úszó macska a tengeri műanyag szemetet tolja egy gyűjtőhelyre, miközben az óra ketyeg. A gyerekek megtervezik és ellenőrzik a játékot, az AI építi meg.',
+        summary: 'Böngészőben futó kalandjáték egy búvármacskáról, aki a hajóról merül le, hogy összegyűjtse az óceán szemetét. A mélyebb területek értékesebb zsákmányt és több veszélyt (cápák, tengeri sünök) rejtenek, az oxigén korlátozza a merülés hosszát. A zsákmányt a hajón pénzre lehet váltani, oxigént tölteni és fejlesztéseket vásárolni. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
+        gameUrl: 'https://mathias-rex.github.io/ocean-cat/',
         docs: [WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     },
     {
@@ -138,6 +139,8 @@ const competitions = [
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['Code Trio'],
                 documents: [WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
+                linkUrl: 'https://mathias-rex.github.io/ocean-cat/',
+                linkLabel: 'Az elkészült játék (Ocean Cat)',
                 isFinal: false,
                 laneOffset: -1
             },

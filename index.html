@@ -435,6 +435,13 @@ define:
                                 - Badge.cmp-tag.is-lg: "${project.team}"
                                 - span.cmp-hint: "${project.teamInfo}"
                   - Paragraph.cmp-text: "${project.summary}"
+                  - if: "${project.hasGame}"
+                    then:
+                      - p:
+                          - ExternalLink:
+                              href: "${project.gameUrl}"
+                              text: "🎮 Az elkészült játék megnyitása"
+                              linkClass: "link cmp-cta is-solid"
                   - p.cmp-hint:
                       - span: "Workshop: "
                       - button.btn.cmp-textlink:
