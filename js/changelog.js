@@ -13,6 +13,13 @@
  */
 const CHANGELOG = [
     {
+        version: '1.3.1',
+        date: '2026. dec. 1.',
+        items: [
+            'A 8-asok (0xd15ea5ed) projektjének neve Turnin’ Green (korábban Recycling Centre Tycoon). A játék linkje felkerült a projektkártyára és a dec. 5-i workshop eseményhez.'
+        ]
+    },
+    {
         version: '1.3.0',
         date: '2026. nov. 29.',
         items: [
