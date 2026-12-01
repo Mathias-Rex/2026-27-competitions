@@ -29,7 +29,7 @@ const TIMELINE_END   = new Date('2027-04-18T23:59:59');
 // Workshop-dokumentumok (downloads/ mappa), az esemény ablakában és a részletező panelen jelennek meg
 const WORKSHOP_DOCS = {
     oceanCat: { title: 'Ocean Cat workshop kézikönyv', desc: 'A 7-es csapat (Code Trio) napja: menetrend, feladatok, munkamódszer.', file: 'downloads/ocean-cat-workshop-kezikonyv.pdf', size: '1,2 MB' },
-    recycling: { title: 'Recycling Centre Tycoon kézikönyv', desc: 'A 8-as csapat napja: menetrend, feladatok, munkamódszer.', file: 'downloads/recycling-centre-tycoon-kezikonyv.pdf', size: '1,2 MB' },
+    recycling: { title: 'Turnin’ Green workshop kézikönyv', desc: 'A 8-as csapat napja: menetrend, feladatok, munkamódszer.', file: 'downloads/recycling-centre-tycoon-kezikonyv.pdf', size: '1,2 MB' },
     home: { title: 'Otthoni felkészülés', desc: 'Telepítés otthon (kb. 45 perc): programok, GitHub- és Trello-fiók, AI-eszközök, próba.', file: 'downloads/otthoni-telepitesi-utmutato.pdf', size: '339 KB' },
     consent: { title: 'Szülői nyilatkozat', desc: 'Hozzájáruló nyilatkozat a workshopon való részvételhez és az online fiókokhoz, adatkezelési tájékoztató.', file: 'downloads/szuloi-nyilatkozat.pdf', size: '116 KB' }
 };
@@ -50,13 +50,14 @@ const WORKSHOP_PROJECTS = [
     },
     {
         id: 'recycling-centre-tycoon',
-        title: 'Recycling Centre Tycoon',
+        title: 'Turnin’ Green',
         team: '0xd15ea5ed',
         logo: 'img/0xd15ea5ed.webp',
         teamInfo: '8. osztály, 4 fős csapat',
         eventId: 'radnoti-ws2',
         date: '2026. dec. 5., 9:00–16:00',
         summary: 'Egy újrahasznosító központ vezetése: a szalagon érkező hulladékot a négy konténerbe kell sorolni, a bevételből fejleszteni lehet. A gyerekek megtervezik és ellenőrzik a játékot, az AI építi meg.',
+        gameUrl: 'https://mathias-rex.github.io/turning-green/',
         docs: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     }
 ];
@@ -157,6 +158,8 @@ const competitions = [
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['0xd15ea5ed'],
                 documents: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
+                linkUrl: 'https://mathias-rex.github.io/turning-green/',
+                linkLabel: 'A csapat játéka (Turnin’ Green)',
                 isFinal: false,
                 laneOffset: 1
             },
