@@ -56,7 +56,7 @@ const WORKSHOP_PROJECTS = [
         teamInfo: '8. osztály, 4 fős csapat',
         eventId: 'radnoti-ws2',
         date: '2026. dec. 5., 9:00–16:00',
-        summary: 'Egy újrahasznosító központ vezetése: a szalagon érkező hulladékot a négy konténerbe kell sorolni, a bevételből fejleszteni lehet. A gyerekek megtervezik és ellenőrzik a játékot, az AI építi meg.',
+        summary: 'Böngészőben futó ipari tycoon játék környezetvédelmi dilemmával. A játékos bányákat, erőműveket, finomítókat és gyárakat épít, termelési láncokat fejleszt és eladja a termékeket, közben egyensúlyoz a gazdasági növekedés és a szén-dioxid-kibocsátás között. A tech tree fosszilis, tiszta és nukleáris ágra oszlik, a szennyező épületek mellé gáztisztító tehető. A kibocsátás ködként is megjelenik a pályán, és ha eléri a 20%-ot, vége a játéknak. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
         gameUrl: 'https://mathias-rex.github.io/turning-green/',
         docs: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     }
