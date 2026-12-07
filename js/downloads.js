@@ -23,6 +23,12 @@ const DOWNLOADS = [
         "description": "Röviden: nevezési határidő, helyszín, csapatméret, elérhetőségek.",
         "href": "downloads/rh-c26-plakat.pdf",
         "sizeKb": 311
+      },
+      {
+        "title": "Turnin’ Green prezentáció",
+        "description": "A 0xd15ea5ed csapat (8-asok) játékának bemutatója: a játék, hogyan készült, gazdasági motor, kiegyensúlyozás.",
+        "href": "downloads/turnin-green-prezentacio.pdf",
+        "sizeKb": 2797
       }
     ]
   },

@@ -30,6 +30,7 @@ const TIMELINE_END   = new Date('2027-04-18T23:59:59');
 const WORKSHOP_DOCS = {
     oceanCat: { title: 'Ocean Cat workshop kézikönyv', desc: 'A 7-es csapat (Code Trio) napja: menetrend, feladatok, munkamódszer.', file: 'downloads/ocean-cat-workshop-kezikonyv.pdf', size: '1,2 MB' },
     recycling: { title: 'Turnin’ Green workshop kézikönyv', desc: 'A 8-as csapat napja: menetrend, feladatok, munkamódszer.', file: 'downloads/recycling-centre-tycoon-kezikonyv.pdf', size: '1,2 MB' },
+    turninGreenSlides: { title: 'Turnin’ Green prezentáció', desc: 'A 0xd15ea5ed csapat bemutatója: a játék, hogyan készült, gazdasági motor, kiegyensúlyozás.', file: 'downloads/turnin-green-prezentacio.pdf', size: '2,7 MB' },
     home: { title: 'Otthoni felkészülés', desc: 'Telepítés otthon (kb. 45 perc): programok, GitHub- és Trello-fiók, AI-eszközök, próba.', file: 'downloads/otthoni-telepitesi-utmutato.pdf', size: '339 KB' },
     consent: { title: 'Szülői nyilatkozat', desc: 'Hozzájáruló nyilatkozat a workshopon való részvételhez és az online fiókokhoz, adatkezelési tájékoztató.', file: 'downloads/szuloi-nyilatkozat.pdf', size: '116 KB' }
 };
@@ -58,7 +59,7 @@ const WORKSHOP_PROJECTS = [
         date: '2026. dec. 5., 9:00–16:00',
         summary: 'Böngészőben futó ipari tycoon játék környezetvédelmi dilemmával. A játékos bányákat, erőműveket, finomítókat és gyárakat épít, termelési láncokat fejleszt és eladja a termékeket, közben egyensúlyoz a gazdasági növekedés és a szén-dioxid-kibocsátás között. A tech tree fosszilis, tiszta és nukleáris ágra oszlik, a szennyező épületek mellé gáztisztító tehető. A kibocsátás ködként is megjelenik a pályán, és ha eléri a 20%-ot, vége a játéknak. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
         gameUrl: 'https://mathias-rex.github.io/turning-green/',
-        docs: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
+        docs: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     }
 ];
 
@@ -157,7 +158,7 @@ const competitions = [
                 description: 'Tervezett workshop a pályamunka elkészítéséhez, 9:00–16:00. Mindenki hozzon notebookot és okostelefont (ha nincs, jelezzétek, és kikérjük az iskolától), valamint rágcsát, üdítőt és készpénzt az ebédre. Ebédszünet: 12:00–12:30; ha valaki elviszi a gyermeket ebédszünetre, megvárjuk. Előtte otthon érdemes elvégezni a telepítést (kb. 45 perc, lásd az otthoni felkészülési útmutatót), a kitöltött útmutatót és az aláírt szülői nyilatkozatot hozzátok magatokkal.',
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['0xd15ea5ed'],
-                documents: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
+                documents: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
                 linkUrl: 'https://mathias-rex.github.io/turning-green/',
                 linkLabel: 'A csapat játéka (Turnin’ Green)',
                 isFinal: false,
