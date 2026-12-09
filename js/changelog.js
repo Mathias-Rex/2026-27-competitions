@@ -13,6 +13,15 @@
  */
 const CHANGELOG = [
     {
+        version: '1.4.0',
+        date: '2026. dec. 9.',
+        items: [
+            'Új csapatlogók: a logókra kattintva nagyban is megnézhetők (Csapataink, esemény részletei, Workshop projektek).',
+            'A Workshop projekt kártyákon megjelent a játékok borítóképe, ez is kattintásra nyílik meg nagyban.',
+            'Letölthető az Ocean Cat játékos kézikönyv és prezentáció, valamint a Turnin’ Green útmutató.'
+        ]
+    },
+    {
         version: '1.3.1',
         date: '2026. dec. 1.',
         items: [
