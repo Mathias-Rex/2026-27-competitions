@@ -108,7 +108,7 @@ function selectedEventDetails(selectedId) {
         teamLogos: (event.teams || [])
             .map(name => (competition.details.ourTeams || []).find(team => team.name === name))
             .filter(team => team && team.logo)
-            .map(team => ({ name: team.name, logo: team.logo, alt: team.name + ' csapat logója' })),
+            .map(team => ({ name: team.name, logo: team.logo, logoFull: team.logoFull || team.logo, alt: team.name + ' csapat logója' })),
         title: (event.isFinal ? '🏆 ' : '') + event.title,
         date: event.displayDate,
         hasTime: !!event.displayTime,
@@ -168,6 +168,10 @@ function workshopProjectCards() {
         title: project.title,
         team: project.team,
         logo: project.logo,
+        logoFull: project.logoFull || project.logo,
+        hasImage: !!project.image,
+        image: project.image || '',
+        imageFull: project.imageFull || project.image || '',
         teamInfo: project.teamInfo,
         summary: project.summary,
         hasGame: !!project.gameUrl,

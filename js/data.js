@@ -30,6 +30,9 @@ const TIMELINE_END   = new Date('2027-04-18T23:59:59');
 const WORKSHOP_DOCS = {
     oceanCat: { title: 'Ocean Cat workshop kézikönyv', desc: 'A 7-es csapat (Code Trio) napja: menetrend, feladatok, munkamódszer.', file: 'downloads/ocean-cat-workshop-kezikonyv.pdf', size: '1,2 MB' },
     recycling: { title: 'Turnin’ Green workshop kézikönyv', desc: 'A 8-as csapat napja: menetrend, feladatok, munkamódszer.', file: 'downloads/recycling-centre-tycoon-kezikonyv.pdf', size: '1,2 MB' },
+    oceanCatManual: { title: 'Ocean Cat játékos kézikönyv', desc: 'A Code Trio játékának útmutatója: cél, irányítás, merülés és oxigén, a hajó boltja és a fejlesztések.', file: 'downloads/ocean-cat-jatekos-kezikonyv.pdf', size: '3,5 MB' },
+    oceanCatSlides: { title: 'Ocean Cat prezentáció', desc: 'A Code Trio bemutatója: játékmenet, technológia (Phaser, Three.js, Blender), modellek és a használt AI-eszközök.', file: 'downloads/ocean-cat-prezentacio.pdf', size: '6,1 MB' },
+    turninGreenGuide: { title: 'Turnin’ Green útmutató', desc: 'Így játssz: a cél és a CO₂-keret, irányítás, kezdés, építés, piac, szennyezés és tippek.', file: 'downloads/turnin-green-utmutato.pdf', size: '122 KB' },
     turninGreenSlides: { title: 'Turnin’ Green prezentáció', desc: 'A 0xd15ea5ed csapat bemutatója: a játék, hogyan készült, gazdasági motor, kiegyensúlyozás.', file: 'downloads/turnin-green-prezentacio.pdf', size: '2,7 MB' },
     home: { title: 'Otthoni felkészülés', desc: 'Telepítés otthon (kb. 45 perc): programok, GitHub- és Trello-fiók, AI-eszközök, próba.', file: 'downloads/otthoni-telepitesi-utmutato.pdf', size: '339 KB' },
     consent: { title: 'Szülői nyilatkozat', desc: 'Hozzájáruló nyilatkozat a workshopon való részvételhez és az online fiókokhoz, adatkezelési tájékoztató.', file: 'downloads/szuloi-nyilatkozat.pdf', size: '116 KB' }
@@ -42,24 +45,30 @@ const WORKSHOP_PROJECTS = [
         title: 'Ocean Cat',
         team: 'Code Trio',
         logo: 'img/code-trio.webp',
+        logoFull: 'img/code-trio-lg.webp',
+        image: 'img/ocean-cat.webp',
+        imageFull: 'img/ocean-cat-lg.webp',
         teamInfo: '7. osztály, 3 fős csapat',
         eventId: 'radnoti-ws1',
         date: '2026. nov. 28., 9:00–16:00',
         summary: 'Böngészőben futó kalandjáték egy búvármacskáról, aki a hajóról merül le, hogy összegyűjtse az óceán szemetét. A mélyebb területek értékesebb zsákmányt és több veszélyt (cápák, tengeri sünök) rejtenek, az oxigén korlátozza a merülés hosszát. A zsákmányt a hajón pénzre lehet váltani, oxigént tölteni és fejlesztéseket vásárolni. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
         gameUrl: 'https://mathias-rex.github.io/ocean-cat/',
-        docs: [WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
+        docs: [WORKSHOP_DOCS.oceanCatManual, WORKSHOP_DOCS.oceanCatSlides, WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     },
     {
         id: 'recycling-centre-tycoon',
         title: 'Turnin’ Green',
         team: '0xd15ea5ed',
         logo: 'img/0xd15ea5ed.webp',
+        logoFull: 'img/0xd15ea5ed-lg.webp',
+        image: 'img/turnin-green.webp',
+        imageFull: 'img/turnin-green-lg.webp',
         teamInfo: '8. osztály, 4 fős csapat',
         eventId: 'radnoti-ws2',
         date: '2026. dec. 5., 9:00–16:00',
         summary: 'Böngészőben futó ipari tycoon játék környezetvédelmi dilemmával. A játékos bányákat, erőműveket, finomítókat és gyárakat épít, termelési láncokat fejleszt és eladja a termékeket, közben egyensúlyoz a gazdasági növekedés és a szén-dioxid-kibocsátás között. A tech tree fosszilis, tiszta és nukleáris ágra oszlik, a szennyező épületek mellé gáztisztító tehető. A kibocsátás ködként is megjelenik a pályán, és ha eléri a 20%-ot, vége a játéknak. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
         gameUrl: 'https://mathias-rex.github.io/turning-green/',
-        docs: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
+        docs: [WORKSHOP_DOCS.turninGreenGuide, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent]
     }
 ];
 
@@ -91,8 +100,8 @@ const competitions = [
                 '2027. febr. 5.: III. forduló – Döntő (komplex projekt prezentálása szakmai zsűri előtt)'
             ],
             ourTeams: [
-                { name: 'Code Trio', size: '3 fős', grade: 'csak hetedikesek', logo: 'img/code-trio.webp' },
-                { name: '0xd15ea5ed', size: '4 fős', grade: 'csak nyolcadikosok', logo: 'img/0xd15ea5ed.webp' }
+                { name: 'Code Trio', size: '3 fős', grade: 'csak hetedikesek', logo: 'img/code-trio.webp', logoFull: 'img/code-trio-lg.webp' },
+                { name: '0xd15ea5ed', size: '4 fős', grade: 'csak nyolcadikosok', logo: 'img/0xd15ea5ed.webp', logoFull: 'img/0xd15ea5ed-lg.webp' }
             ],
             prizes: 'Oklevél minden döntősnek, értékes vásárlási utalványok az 1–3. helyezett csapatoknak, a felkészítő pedagógusok külön jutalmazása, valamint az I. helyezett csapat tagjainak felvételi lehetőség az iskolába.',
             contacts: 'Verseny e-mail: pecsiradnoti.verseny@gmail.com | Titkárság: titkar@radnoti-pecs.hu | Tel: 72/257-859',
@@ -140,7 +149,7 @@ const competitions = [
                 description: 'Tervezett workshop a pályamunka elkészítéséhez, 9:00–16:00. Mindenki hozzon notebookot és okostelefont (ha nincs, jelezzétek, és kikérjük az iskolától), valamint rágcsát, üdítőt és készpénzt az ebédre. Ebédszünet: 12:00–12:30; ha valaki elviszi a gyermeket ebédszünetre, megvárjuk. Előtte otthon érdemes elvégezni a telepítést (kb. 45 perc, lásd az otthoni felkészülési útmutatót), a kitöltött útmutatót és az aláírt szülői nyilatkozatot hozzátok magatokkal.',
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['Code Trio'],
-                documents: [WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
+                documents: [WORKSHOP_DOCS.oceanCatManual, WORKSHOP_DOCS.oceanCatSlides, WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
                 linkUrl: 'https://mathias-rex.github.io/ocean-cat/',
                 linkLabel: 'Az elkészült játék (Ocean Cat)',
                 isFinal: false,
@@ -158,7 +167,7 @@ const competitions = [
                 description: 'Tervezett workshop a pályamunka elkészítéséhez, 9:00–16:00. Mindenki hozzon notebookot és okostelefont (ha nincs, jelezzétek, és kikérjük az iskolától), valamint rágcsát, üdítőt és készpénzt az ebédre. Ebédszünet: 12:00–12:30; ha valaki elviszi a gyermeket ebédszünetre, megvárjuk. Előtte otthon érdemes elvégezni a telepítést (kb. 45 perc, lásd az otthoni felkészülési útmutatót), a kitöltött útmutatót és az aláírt szülői nyilatkozatot hozzátok magatokkal.',
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['0xd15ea5ed'],
-                documents: [WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
+                documents: [WORKSHOP_DOCS.turninGreenGuide, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
                 linkUrl: 'https://mathias-rex.github.io/turning-green/',
                 linkLabel: 'A csapat játéka (Turnin’ Green)',
                 isFinal: false,

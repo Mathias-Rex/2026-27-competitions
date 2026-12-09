@@ -7,6 +7,18 @@ const DOWNLOADS = [
     "color": "#16A34A",
     "documents": [
       {
+        "title": "Ocean Cat játékos kézikönyv",
+        "description": "A Code Trio csapat (7-esek) játékának útmutatója: cél, irányítás, merülés és oxigén, a hajó boltja és a fejlesztések.",
+        "href": "downloads/ocean-cat-jatekos-kezikonyv.pdf",
+        "sizeKb": 3631
+      },
+      {
+        "title": "Ocean Cat prezentáció",
+        "description": "A Code Trio csapat (7-esek) bemutatója: játékmenet, technológia (Phaser, Three.js, Blender), modellek és a használt AI-eszközök.",
+        "href": "downloads/ocean-cat-prezentacio.pdf",
+        "sizeKb": 6291
+      },
+      {
         "title": "Versenyfelhívás",
         "description": "A teljes kiírás: résztvevők, nevezés, fordulók, díjazás.",
         "href": "downloads/radnoti-hack-code-a-bolygoert-2026-2027-1.pdf",
@@ -28,7 +40,13 @@ const DOWNLOADS = [
         "title": "Turnin’ Green prezentáció",
         "description": "A 0xd15ea5ed csapat (8-asok) játékának bemutatója: a játék, hogyan készült, gazdasági motor, kiegyensúlyozás.",
         "href": "downloads/turnin-green-prezentacio.pdf",
-        "sizeKb": 2797
+        "sizeKb": 2806
+      },
+      {
+        "title": "Turnin’ Green útmutató",
+        "description": "A 0xd15ea5ed csapat (8-asok) játékának útmutatója: a cél és a CO₂-keret, irányítás, építés, piac, szennyezés, tippek.",
+        "href": "downloads/turnin-green-utmutato.pdf",
+        "sizeKb": 122
       }
     ]
   },
