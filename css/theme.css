@@ -334,6 +334,19 @@ body {
 .cmp-team-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
 .cmp-team-logo { flex-shrink: 0; }
 
+/* Nagyítható képek (logók, projektképek): kattintásra a képnézegető ablakban nyílnak meg */
+.cmp-zoom { display: block; flex-shrink: 0; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; transition: transform 0.15s, box-shadow 0.15s; }
+.cmp-zoom.is-round { border-radius: 50%; }
+.cmp-zoom:hover { transform: scale(1.04); box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.45); }
+.cmp-zoom:focus-visible { outline: 2px solid var(--c-color, var(--primary)); outline-offset: 2px; }
+.cmp-project-image { width: 100%; margin: 0 0 0.75rem; overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; }
+.cmp-project-image:hover { transform: none; }
+.cmp-project-image img { display: block; width: 100%; height: auto; aspect-ratio: 40 / 21; object-fit: cover; transition: transform 0.25s; }
+.cmp-project-image:hover img { transform: scale(1.02); }
+.cmp-image-modal .modal-body { padding: 0.75rem; text-align: center; }
+.cmp-image-full { display: block; max-width: 100%; max-height: calc(90vh - 5rem); margin: 0 auto; border-radius: 0.5rem; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .cmp-zoom, .cmp-project-image img { transition: none; } }
+
 /* ===== Idővonal: a main ág kinézete ===== */
 .cmp-page .gantt { --gantt-head-h: 56px; }
 .cmp-page .gantt .gantt-years { display: none; }

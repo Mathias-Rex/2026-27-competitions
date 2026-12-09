@@ -97,6 +97,12 @@ function startApp() {
             state.set('selectedId', el.dataset.eventId);
             B.openModal('event-modal');
         },
+        // logó vagy projektkép nagyban, a képnézegető ablakban
+        openImage({ state, event, el }) {
+            event.stopPropagation();
+            state.set('imageView', { src: el.dataset.src, alt: el.dataset.alt || '', caption: el.dataset.caption || '' });
+            B.openModal('image-modal');
+        },
         // naptár menü és kattintás-megállítás
         openCalendarMenu({ event, el }) {
             event.stopPropagation();
@@ -123,6 +129,7 @@ function startApp() {
             timeFilter: saved.timeFilter,
             selectedId: pickDefaultSelectedEvent(),
             theme: currentTheme(),
+            imageView: { src: '', alt: '', caption: '' },
             whatsNew: whatsNewData()
         },
         derive: DERIVED,

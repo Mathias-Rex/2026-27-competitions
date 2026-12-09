@@ -208,12 +208,20 @@ define:
                             as: team
                             key: team.name
                           do:
-                            - img.cmp-logo:
-                                src: "${team.logo}"
-                                alt: "${team.alt}"
-                                title: "${team.name}"
-                                width: 56
-                                height: 56
+                            - button.cmp-zoom.is-round:
+                                type: button
+                                title: "${team.name} logója nagyban"
+                                aria-label: "${team.name} logójának megnyitása nagyban"
+                                data-src: "${team.logoFull}"
+                                data-alt: "${team.alt}"
+                                data-caption: "${team.name}"
+                                click: "@openImage"
+                                children:
+                                  - img.cmp-logo:
+                                      src: "${team.logo}"
+                                      alt: "${team.alt}"
+                                      width: 56
+                                      height: 56
                     - div:
                         style: "min-width:0"
                         children:
@@ -399,12 +407,20 @@ define:
       - div.cmp-team:
           - if: "${team.logo}"
             then:
-              - div.cmp-team-logo:
-                  - img.cmp-logo.is-sm:
-                      src: "${team.logo}"
-                      alt: "${team.name} csapat logója"
-                      width: 40
-                      height: 40
+              - button.cmp-team-logo.cmp-zoom.is-round:
+                  type: button
+                  title: "${team.name} logója nagyban"
+                  aria-label: "${team.name} logójának megnyitása nagyban"
+                  data-src: "${team.logoFull}"
+                  data-alt: "${team.name} csapat logója"
+                  data-caption: "${team.name}"
+                  click: "@openImage"
+                  children:
+                    - img.cmp-logo.is-sm:
+                        src: "${team.logo}"
+                        alt: "${team.name} csapat logója"
+                        width: 40
+                        height: 40
           - div.cmp-team-text:
               - div.cmp-team-line:
                   - strong: "${team.name}"
@@ -422,11 +438,20 @@ define:
             - Card.cmp-dl.cmp-project:
                 body:
                   - div.cmp-project-head:
-                      - img.cmp-logo:
-                          src: "${project.logo}"
-                          alt: "${project.team} csapat logója"
-                          width: 56
-                          height: 56
+                      - button.cmp-zoom.is-round:
+                          type: button
+                          title: "${project.team} logója nagyban"
+                          aria-label: "${project.team} logójának megnyitása nagyban"
+                          data-src: "${project.logoFull}"
+                          data-alt: "${project.team} csapat logója"
+                          data-caption: "${project.team}"
+                          click: "@openImage"
+                          children:
+                            - img.cmp-logo:
+                                src: "${project.logo}"
+                                alt: "${project.team} csapat logója"
+                                width: 56
+                                height: 56
                       - div:
                           style: "min-width:0"
                           children:
@@ -434,6 +459,23 @@ define:
                             - div.cmp-project-team:
                                 - Badge.cmp-tag.is-lg: "${project.team}"
                                 - span.cmp-hint: "${project.teamInfo}"
+                  - if: "${project.hasImage}"
+                    then:
+                      - button.cmp-zoom.cmp-project-image:
+                          type: button
+                          title: "${project.title} nagyban"
+                          aria-label: "${project.title} borítóképének megnyitása nagyban"
+                          data-src: "${project.imageFull}"
+                          data-alt: "${project.title} borítóképe"
+                          data-caption: "${project.title}"
+                          click: "@openImage"
+                          children:
+                            - img:
+                                src: "${project.image}"
+                                alt: "${project.title} borítóképe"
+                                width: 960
+                                height: 504
+                                loading: lazy
                   - Paragraph.cmp-text: "${project.summary}"
                   - if: "${project.hasGame}"
                     then:
@@ -674,6 +716,20 @@ ui:
       closeOnEscape: true
       body:
         - EventDetails: { event: "${selectedEvent}" }
+
+  # Képnézegető: a rákattintott logó vagy projektkép nagyban
+  - Modal#image-modal:
+      title: "${imageView.caption}"
+      width: 1000
+      maxWidth: "94vw"
+      footer: false
+      closeOnBackdrop: true
+      closeOnEscape: true
+      class: cmp-image-modal
+      body:
+        - img.cmp-image-full:
+            src: "${imageView.src}"
+            alt: "${imageView.alt}"
 
   # Újdonságok: a látogató által még nem látott változások
   - Modal#whats-new-modal:
