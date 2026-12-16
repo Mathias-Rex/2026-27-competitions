@@ -62,3 +62,9 @@ function pickDefaultSelectedEvent() {
     if (nextUpcoming) return nextUpcoming.id;
     return allActiveEvents.length > 0 ? allActiveEvents[0].id : null;
 }
+
+/** Karácsonyi füzér: csak dec. 1. és jan. 6. között látszik (a mai dátum: TODAY_STR). */
+function isLightSeason(iso = TODAY_STR) {
+    const md = iso.slice(5);
+    return md >= '12-01' || md <= '01-06';
+}

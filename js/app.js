@@ -141,7 +141,8 @@ function startApp() {
             ...source,
             ...derive(source),
             imageView: { src: '', alt: '', caption: '' },
-            whatsNew: whatsNewData()
+            whatsNew: whatsNewData(),
+            showLights: isLightSeason()
         }
     });
     window.ui = ui;

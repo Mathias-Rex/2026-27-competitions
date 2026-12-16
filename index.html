@@ -42,8 +42,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- createDOMBlocks (helyi build: vendor/, frissítés: node scripts/sync-domblocks.mjs) és az oldal témája -->
-    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612161700">
-    <link rel="stylesheet" href="css/theme.css?v=202612161700">
+    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612161720">
+    <link rel="stylesheet" href="css/theme.css?v=202612161720">
 </head>
 <body class="cmp-page">
     <div id="app"></div>
@@ -266,10 +266,12 @@ ui:
                     text: "${themeLabel}"
                     click: "@toggleTheme"
 
-      # Karácsonyi füzér a fejléc alján (csak díszítés, css/theme.css .lightrope)
-      - ul.lightrope:
-          aria-hidden: "true"
-          html: "<li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>"
+      # Karácsonyi füzér a fejléc alján, dec. 1. és jan. 6. között (csak díszítés, css/theme.css .lightrope, js/helpers.js isLightSeason)
+      - if: "${showLights}"
+        then:
+          - ul.lightrope:
+              aria-hidden: "true"
+              html: "<li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>"
 
   # ===== Nyitóvideó: hang nélkül, automatikusan indul; a ?ver=1 a gyorsítótárazás verziója (változásnál növeld) =====
   - section.cmp-hero:
@@ -791,15 +793,15 @@ ui:
                 click: "@acceptWhatsNew"
     </script>
 
-    <script src="vendor/createDOMBlocks.js?v=202612161700"></script>
-    <script src="js/data.js?v=202612161700"></script>
-    <script src="js/downloads.js?v=202612161700"></script>
-    <script src="js/changelog.js?v=202612161700"></script>
-    <script src="js/helpers.js?v=202612161700"></script>
-    <script src="js/calendar.js?v=202612161700"></script>
-    <script src="js/icons.js?v=202612161700"></script>
-    <script src="js/calendar-menu.js?v=202612161700"></script>
-    <script src="js/derive.js?v=202612161700"></script>
-    <script src="js/app.js?v=202612161700"></script>
+    <script src="vendor/createDOMBlocks.js?v=202612161720"></script>
+    <script src="js/data.js?v=202612161720"></script>
+    <script src="js/downloads.js?v=202612161720"></script>
+    <script src="js/changelog.js?v=202612161720"></script>
+    <script src="js/helpers.js?v=202612161720"></script>
+    <script src="js/calendar.js?v=202612161720"></script>
+    <script src="js/icons.js?v=202612161720"></script>
+    <script src="js/calendar-menu.js?v=202612161720"></script>
+    <script src="js/derive.js?v=202612161720"></script>
+    <script src="js/app.js?v=202612161720"></script>
 </body>
 </html>
