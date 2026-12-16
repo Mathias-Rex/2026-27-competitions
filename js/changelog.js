@@ -13,6 +13,13 @@
  */
 const CHANGELOG = [
     {
+        version: '1.4.1',
+        date: '2026. dec. 16.',
+        items: [
+            'Árpád-kupa: kiküldték az 1. fordulós online feladatsort. A késői kiküldés miatt 2027. január 15. éjfélig tölthető ki (korábban dec. 19. volt), egyszer, 90 perc alatt. A link az eseménynél és a verseny adatlapján található.'
+        ]
+    },
+    {
         version: '1.4.0',
         date: '2026. dec. 9.',
         items: [
