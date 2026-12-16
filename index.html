@@ -42,8 +42,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- createDOMBlocks (helyi build: vendor/, frissítés: node scripts/sync-domblocks.mjs) és az oldal témája -->
-    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=1.4.1">
-    <link rel="stylesheet" href="css/theme.css?v=1.4.1">
+    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612161600">
+    <link rel="stylesheet" href="css/theme.css?v=202612161600">
 </head>
 <body class="cmp-page">
     <div id="app"></div>
@@ -207,6 +207,22 @@ define:
                         text: "${event.linkLabel}"
                         children:
                           - span.cmp-ext: { html: $icons.external }
+                # Védett hivatkozás: szem gomb (2 koppintás, majd 2 mp nyomva tartás, js/app.js initSecretLinks)
+                - if: "${event.hasSecretLink}"
+                  then:
+                    - span.secret-link:
+                        - button.btn.cmp-cta.secret-link-btn:
+                            type: button
+                            title: "Rejtett hivatkozás"
+                            aria-label: "Rejtett hivatkozás"
+                            text: "👁"
+                        - a.link.cmp-cta.is-solid.secret-link-target.is-hidden:
+                            href: "${event.linkUrl}"
+                            target: _blank
+                            rel: "noopener noreferrer"
+                            text: "${event.linkLabel}"
+                            children:
+                              - span.cmp-ext: { html: $icons.external }
                 - if: "${event.canAddToCalendar}"
                   then:
                     - button.btn.cmp-cta:
@@ -434,6 +450,23 @@ ui:
                                                 children:
                                                   - span.cmp-emoji: "🔗 "
                                                   - span: "${event.linkLabel}"
+                                        - if: "${event.hasSecretLink}"
+                                          then:
+                                            - span.secret-link:
+                                                - button.btn.cmp-mini.secret-link-btn:
+                                                    type: button
+                                                    title: "Rejtett hivatkozás"
+                                                    aria-label: "Rejtett hivatkozás"
+                                                    click: "@stopPropagation"
+                                                    text: "👁"
+                                                - a.link.cmp-mini.secret-link-target.is-hidden:
+                                                    href: "${event.linkUrl}"
+                                                    target: _blank
+                                                    rel: "noopener noreferrer"
+                                                    click: "@stopPropagation"
+                                                    children:
+                                                      - span.cmp-emoji: "🔗 "
+                                                      - span: "${event.linkLabel}"
                                         - if: "${event.canAddToCalendar}"
                                           then:
                                             - button.btn.cmp-mini:
@@ -753,15 +786,15 @@ ui:
                 click: "@acceptWhatsNew"
     </script>
 
-    <script src="vendor/createDOMBlocks.js?v=1.4.1"></script>
-    <script src="js/data.js?v=1.4.1"></script>
-    <script src="js/downloads.js?v=1.4.1"></script>
-    <script src="js/changelog.js?v=1.4.1"></script>
-    <script src="js/helpers.js?v=1.4.1"></script>
-    <script src="js/calendar.js?v=1.4.1"></script>
-    <script src="js/icons.js?v=1.4.1"></script>
-    <script src="js/calendar-menu.js?v=1.4.1"></script>
-    <script src="js/derive.js?v=1.4.1"></script>
-    <script src="js/app.js?v=1.4.1"></script>
+    <script src="vendor/createDOMBlocks.js?v=202612161600"></script>
+    <script src="js/data.js?v=202612161600"></script>
+    <script src="js/downloads.js?v=202612161600"></script>
+    <script src="js/changelog.js?v=202612161600"></script>
+    <script src="js/helpers.js?v=202612161600"></script>
+    <script src="js/calendar.js?v=202612161600"></script>
+    <script src="js/icons.js?v=202612161600"></script>
+    <script src="js/calendar-menu.js?v=202612161600"></script>
+    <script src="js/derive.js?v=202612161600"></script>
+    <script src="js/app.js?v=202612161600"></script>
 </body>
 </html>
