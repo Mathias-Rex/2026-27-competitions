@@ -130,7 +130,8 @@ function startApp() {
             selectedId: pickDefaultSelectedEvent(),
             theme: currentTheme(),
             imageView: { src: '', alt: '', caption: '' },
-            whatsNew: whatsNewData()
+            whatsNew: whatsNewData(),
+            showLights: isLightSeason()
         },
         derive: DERIVED,
         strict: /[?&]debug\b/.test(location.search)
