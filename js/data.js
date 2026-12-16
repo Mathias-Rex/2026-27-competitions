@@ -342,14 +342,15 @@ const competitions = [
             theme: 'Témakörök és eszközök: Matematikai, logikai feladatok, grafika, szövegszerkesztés, prezentáció, táblázatkezelés, micro:bit programozása (használható programok: Microsoft Office programcsomag, képszerkesztő program).',
             roundsSummary: [
                 '2026. nov. 20. éjfél: Regisztrációs határidő',
-                '2026. dec. 19.: 1. forduló – online tesztmegoldás',
+                '2027. jan. 15. éjfél: 1. forduló – online tesztmegoldás határideje (a feladatsor egyszer tölthető ki, 90 perc áll rendelkezésre)',
                 '2027. febr. 19.: 1. forduló – online beadandó feladat beküldése',
                 '2027. ápr. 6. 14:00: 2. forduló – Döntő Pécsen (az online fordulók után az 5 legjobban teljesítő csapat kap meghívást e-mailben; micro:bit-tel megoldandó szabadulószoba)'
             ],
             prizes: 'A döntőben résztvevők jutalomban részesülnek.',
             contacts: 'Verseny e-mail: arpad-kupa@arpad-pecs.hu | Iskola e-mail: afg@arpad-pecs.hu | Tel: 72/450-351',
             links: [
-                { label: 'Regisztrációs űrlap (Microsoft Forms)', url: 'https://forms.office.com/e/cxF0cqnv8M?origin=lprLink', primary: true },
+                { label: 'I. fordulós feladatsor (Microsoft Forms)', url: 'https://forms.cloud.microsoft/e/eDELpGq2qv?origin=lprLink', primary: true },
+                { label: 'Regisztrációs űrlap (Microsoft Forms)', url: 'https://forms.office.com/e/cxF0cqnv8M?origin=lprLink', primary: false },
                 { label: 'Iskola honlapja (arpad-pecs.hu)', url: 'https://www.arpad-pecs.hu', primary: false },
                 { label: 'Facebook oldal (facebook.com/arpad.pecs)', url: 'https://www.facebook.com/arpad.pecs', primary: false }
             ]
@@ -371,14 +372,16 @@ const competitions = [
             },
             {
                 id: 'arpad-2',
-                date: '2026-12-19',
-                displayDate: '2026. dec. 19.',
+                date: '2027-01-15',
+                displayDate: '2027. jan. 15.',
+                displayTime: 'éjfél',
                 shortLabel: '1. ford. teszt',
-                title: '1. forduló – online tesztmegoldás',
-                description: 'Online forduló tesztmegoldása: matematikai, logikai feladatok és digitális kultúra tananyag.',
-                location: 'Online',
-                linkUrl: 'https://www.arpad-pecs.hu',
-                linkLabel: 'Iskola honlapja',
+                title: '1. forduló – online tesztmegoldás határideje',
+                description: 'Online forduló tesztmegoldása: matematikai, logikai feladatok és digitális kultúra tananyag. A feladatsor a késői kiküldés miatt 2027. január 15. éjfélig tölthető ki. Csak egyszer lehet kitölteni, a kitöltésre 90 perc áll rendelkezésre; az idő lejártával a rendszer automatikusan elküldi az addig beírt válaszokat.',
+                location: 'Online (Microsoft Forms)',
+                linkUrl: 'https://forms.cloud.microsoft/e/eDELpGq2qv?origin=lprLink',
+                linkLabel: 'I. fordulós feladatsor',
+                discrepancy: '2026. dec. 19. (Árpád-kupa versenyfelhívás)',
                 isFinal: false,
                 laneOffset: 1
             },
