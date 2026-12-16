@@ -42,8 +42,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- createDOMBlocks (helyi build: vendor/, frissítés: node scripts/sync-domblocks.mjs) és az oldal témája -->
-    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=1.4.1">
-    <link rel="stylesheet" href="css/theme.css?v=1.4.1">
+    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612161620">
+    <link rel="stylesheet" href="css/theme.css?v=202612161620">
 </head>
 <body class="cmp-page">
     <div id="app"></div>
@@ -130,6 +130,28 @@ define:
           text: "${text}"
           children:
             - span.cmp-ext: { html: $icons.external }
+
+  # Védett hivatkozás: csak egy 👁 gomb látszik; kétszer megnyomva, majd 2 mp nyomva tartva jelenik meg a link (js/app.js initSecretLinks)
+  SecretLink:
+    params: [href, label, buttonClass, linkClass]
+    body:
+      - span.secret-link:
+          - button:
+              class: "${buttonClass} secret-link-btn"
+              type: button
+              title: "Rejtett hivatkozás"
+              aria-label: "Rejtett hivatkozás"
+              click: "@stopPropagation"
+              text: "👁"
+          - a:
+              class: "${linkClass} secret-link-target is-hidden"
+              href: "${href}"
+              target: _blank
+              rel: "noopener noreferrer"
+              click: "@stopPropagation"
+              text: "${label}"
+              children:
+                - span.cmp-ext: { html: $icons.external }
 
   # Letölthető dokumentumok listája: cím, (leírás,) méret, megnézés és letöltés gomb
   DocumentList:
@@ -269,6 +291,9 @@ define:
                         href: "${event.linkUrl}"
                         text: "${event.linkLabel}"
                         linkClass: "link cmp-cta is-solid"
+                - if: "${event.hasSecretLink}"
+                  then:
+                    - SecretLink: { href: "${event.linkUrl}", label: "${event.linkLabel}", buttonClass: "btn cmp-cta", linkClass: "link cmp-cta is-solid" }
                 - if: "${event.canAddToCalendar}"
                   then:
                     - CalendarButton: { eventId: "${event.id}", buttonClass: "btn cmp-cta", emojiClass: "" }
@@ -326,6 +351,9 @@ define:
                                 children:
                                   - span.cmp-emoji: "🔗 "
                                   - span: "${event.linkLabel}"
+                        - if: "${event.hasSecretLink}"
+                          then:
+                            - SecretLink: { href: "${event.linkUrl}", label: "🔗 ${event.linkLabel}", buttonClass: "btn cmp-mini", linkClass: "link cmp-mini" }
                         - if: "${event.canAddToCalendar}"
                           then:
                             - CalendarButton: { eventId: "${event.id}", buttonClass: "btn cmp-mini", emojiClass: "cmp-emoji" }
@@ -759,15 +787,15 @@ ui:
                 click: "@acceptWhatsNew"
     </script>
 
-    <script src="vendor/createDOMBlocks.js?v=1.4.1"></script>
-    <script src="js/data.js?v=1.4.1"></script>
-    <script src="js/downloads.js?v=1.4.1"></script>
-    <script src="js/changelog.js?v=1.4.1"></script>
-    <script src="js/helpers.js?v=1.4.1"></script>
-    <script src="js/calendar.js?v=1.4.1"></script>
-    <script src="js/icons.js?v=1.4.1"></script>
-    <script src="js/calendar-menu.js?v=1.4.1"></script>
-    <script src="js/derive.js?v=1.4.1"></script>
-    <script src="js/app.js?v=1.4.1"></script>
+    <script src="vendor/createDOMBlocks.js?v=202612161620"></script>
+    <script src="js/data.js?v=202612161620"></script>
+    <script src="js/downloads.js?v=202612161620"></script>
+    <script src="js/changelog.js?v=202612161620"></script>
+    <script src="js/helpers.js?v=202612161620"></script>
+    <script src="js/calendar.js?v=202612161620"></script>
+    <script src="js/icons.js?v=202612161620"></script>
+    <script src="js/calendar-menu.js?v=202612161620"></script>
+    <script src="js/derive.js?v=202612161620"></script>
+    <script src="js/app.js?v=202612161620"></script>
 </body>
 </html>

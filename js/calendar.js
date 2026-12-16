@@ -19,7 +19,7 @@ function calData(ev) {
     const lastDay = ev.endDate || ev.date;
     const text = ev.description
         + (ev.endEstimated ? '\n\nA befejezés időpontja nem ismert, az 1,5 órás időtartam csak becslés.' : '')
-        + (ev.linkUrl ? '\n\n' + ev.linkUrl : '');
+        + (ev.linkUrl && !ev.linkProtected ? '\n\n' + ev.linkUrl : '');
     return {
         title: ev.title,
         text,

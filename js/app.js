@@ -156,6 +156,7 @@ function startApp() {
     }
 
     setupTimelineLook();
+    initSecretLinks();
 
     if (state.get('whatsNew.show')) {
         B.openModal('whats-new-modal');
@@ -189,6 +190,62 @@ function setupTimelineLook() {
         const todayX = today.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
         scroller.scrollLeft = Math.max(0, todayX - scroller.clientWidth / 3);
     }, 60);
+}
+
+/**
+ * Védett hivatkozás (az esemény linkProtected mezője, pl. versenyfeladatsor): a szem gombot kétszer
+ * meg kell nyomni, majd harmadszorra 2 másodpercig nyomva tartani, csak ekkor jelenik meg a link.
+ * Ha a lépések között túl sok idő telik el, vagy a nyomva tartást korán elengedik, elölről kell kezdeni.
+ */
+const SECRET_HOLD_MS = 2000;
+const SECRET_STEP_MS = 2500;
+
+function initSecretLinks() {
+    let st = null; // { btn, taps, last, timer, holding } (a gombon semmi nem jelzi az állapotot)
+    const reset = () => {
+        if (st) {
+            clearTimeout(st.timer);
+        }
+        st = null;
+    };
+    const reveal = btn => {
+        const wrap = btn.closest('.secret-link');
+        const link = wrap && wrap.querySelector('.secret-link-target');
+        if (link) {
+            link.classList.remove('is-hidden');
+            btn.classList.add('is-hidden');
+        }
+        st = null;
+    };
+    document.addEventListener('pointerdown', e => {
+        const btn = e.target.closest('.secret-link-btn');
+        if (!btn) return;
+        e.preventDefault();
+        const now = Date.now();
+        if (!st || st.btn !== btn || now - st.last > SECRET_STEP_MS) {
+            reset();
+            st = { btn, taps: 0, last: now, timer: 0 };
+        }
+        st.last = now;
+        if (st.taps >= 2) {
+            st.holding = true;
+            st.timer = setTimeout(() => reveal(btn), SECRET_HOLD_MS);
+        }
+    });
+    const release = e => {
+        if (!st) return;
+        if (st.taps >= 2) {
+            // a nyomva tartást a 2 másodperc előtt elengedte: elölről
+            if (st.holding) reset();
+            return;
+        }
+        if (e.type === 'pointercancel') { reset(); return; }
+        st.taps += 1;
+        st.last = Date.now();
+    };
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
+    document.addEventListener('contextmenu', e => { if (e.target.closest('.secret-link-btn')) e.preventDefault(); });
 }
 
 let appStarted = false;
