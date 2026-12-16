@@ -220,18 +220,16 @@ const SECRET_HOLD_MS = 2000;
 const SECRET_STEP_MS = 2500;
 
 function initSecretLinks() {
-    let st = null; // { btn, taps, last, timer }
+    let st = null; // { btn, taps, last, timer, holding } (a gombon semmi nem jelzi az állapotot)
     const reset = () => {
         if (st) {
             clearTimeout(st.timer);
-            st.btn.classList.remove('is-armed', 'is-holding');
         }
         st = null;
     };
     const reveal = btn => {
         const wrap = btn.closest('.secret-link');
         const link = wrap && wrap.querySelector('.secret-link-target');
-        btn.classList.remove('is-armed', 'is-holding');
         if (link) {
             link.classList.remove('is-hidden');
             btn.classList.add('is-hidden');
@@ -249,7 +247,7 @@ function initSecretLinks() {
         }
         st.last = now;
         if (st.taps >= 2) {
-            btn.classList.add('is-holding');
+            st.holding = true;
             st.timer = setTimeout(() => reveal(btn), SECRET_HOLD_MS);
         }
     });
@@ -257,13 +255,12 @@ function initSecretLinks() {
         if (!st) return;
         if (st.taps >= 2) {
             // a nyomva tartást a 2 másodperc előtt elengedte: elölről
-            if (st.btn.classList.contains('is-holding')) reset();
+            if (st.holding) reset();
             return;
         }
         if (e.type === 'pointercancel') { reset(); return; }
         st.taps += 1;
         st.last = Date.now();
-        if (st.taps >= 2) st.btn.classList.add('is-armed');
     };
     document.addEventListener('pointerup', release);
     document.addEventListener('pointercancel', release);
