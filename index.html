@@ -42,8 +42,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- createDOMBlocks (helyi build: vendor/, frissítés: node scripts/sync-domblocks.mjs) és az oldal témája -->
-    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612161720">
-    <link rel="stylesheet" href="css/theme.css?v=202612161720">
+    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612180730">
+    <link rel="stylesheet" href="css/theme.css?v=202612180730">
 </head>
 <body class="cmp-page">
     <div id="app"></div>
@@ -73,7 +73,7 @@
           whatsNew        az újdonságok ablak tartalma (induláskor számolt)
         Származtatott (js/derive.js DERIVED, a könyvtár számolja a forrásból; kézzel nem írható):
           themeLabel, menuButton, todayInRange, competitions[], timelineRows[], selectedEvent, selectedStatus,
-          events[], timeFilterButtons, competitionInfos[], detailsToggle
+          events[], timeFilterButtons, competitionInfos[], detailsToggle, results[]
       Az adatok (data): icons, downloads[], workshopProjects[], timelineSettings, todayFull, todayLegend.
     -->
     <script type="text/yaml" id="page">
@@ -674,6 +674,112 @@ ui:
                     do:
                       - EventListItem: { event: "${event}" }
 
+      # ===== Eredmények (js/data.js RESULTS, a saját csapataink kiemelve) =====
+      - section:
+          aria-label: "Eredmények"
+          children:
+            - Title(2).cmp-h2: "Eredmények"
+            - Paragraph.cmp-hint.cmp-mb-3: "A fordulók hivatalos eredményei, csapataink kiemelve."
+            - div.cmp-result-grid:
+                - each:
+                    in: "${results}"
+                    as: result
+                    key: result.id
+                  do:
+                    - div:
+                        style: "${result.colorStyle}"
+                        children:
+                          - Card.cmp-dl.cmp-result:
+                              body:
+                                - div.cmp-result-head:
+                                    - div:
+                                        style: "min-width:0"
+                                        children:
+                                          - Badge.cmp-tag.is-lg: "${result.competitionName}"
+                                          - Title(3).cmp-project-title: "${result.title}"
+                                          - span.cmp-hint:
+                                              - if: "${result.hasEvent}"
+                                                then:
+                                                  - button.btn.cmp-textlink:
+                                                      text: "${result.date}"
+                                                      data-event-id: "${result.eventId}"
+                                                      click: "@openProjectEvent"
+                                                else:
+                                                  - span: "${result.date}"
+                                              - span: " • ${result.meta}"
+                                    - if: "${result.hasImage}"
+                                      then:
+                                        - button.cmp-zoom.cmp-result-thumb:
+                                            type: button
+                                            title: "Az eredménytábla nagyban"
+                                            aria-label: "${result.imageCaption}: az eredménytábla megnyitása nagyban"
+                                            data-src: "${result.imageFull}"
+                                            data-alt: "${result.imageCaption}, eredménytábla"
+                                            data-caption: "${result.imageCaption}"
+                                            click: "@openImage"
+                                            children:
+                                              - img:
+                                                  src: "${result.image}"
+                                                  alt: "${result.imageCaption}, eredménytábla"
+                                                  width: 768
+                                                  height: 512
+                                                  loading: lazy
+
+                                # Csapataink helyezése röviden
+                                - if: "${result.hasHighlights}"
+                                  then:
+                                    - div.cmp-result-ours:
+                                        - each:
+                                            in: "${result.highlights}"
+                                            as: item
+                                            key: item.key
+                                          do:
+                                            - span.badge.cmp-tag.is-lg: "${item.text}"
+
+                                # A teljes táblázat
+                                - div.cmp-result-scroll:
+                                    - table.cmp-result-table:
+                                        - thead:
+                                            - tr:
+                                                - th.is-num: "Hely"
+                                                - th: "Csapat"
+                                                - each:
+                                                    in: "${result.columns}"
+                                                    as: column
+                                                    key: column.key
+                                                  do:
+                                                    - th.is-num: "${column.text}"
+                                                - th.is-num.is-total: "Összesen"
+                                        - tbody:
+                                            - each:
+                                                in: "${result.rows}"
+                                                as: row
+                                                key: row.key
+                                              do:
+                                                - tr:
+                                                    class: "${row.cssClass}"
+                                                    children:
+                                                      - td.is-num.is-place:
+                                                          - span: "${row.place}"
+                                                          - span.cmp-result-medal: "${row.medal}"
+                                                      - td:
+                                                          - span.cmp-result-team:
+                                                              - if: "${row.logo}"
+                                                                then:
+                                                                  - img.cmp-logo.is-xs:
+                                                                      src: "${row.logo}"
+                                                                      alt: ""
+                                                                      width: 24
+                                                                      height: 24
+                                                              - span: "${row.team}"
+                                                      - each:
+                                                          in: "${row.cells}"
+                                                          as: cell
+                                                          key: cell.key
+                                                        do:
+                                                          - td.is-num: "${cell.value}"
+                                                      - td.is-num.is-total: "${row.total}"
+
       # ===== 4. Versenykiírások (összecsukható) =====
       - section.cmp-panel:
           aria-label: "Versenykiírások, Feltételek és Linkek"
@@ -794,15 +900,15 @@ ui:
                 click: "@acceptWhatsNew"
     </script>
 
-    <script src="vendor/createDOMBlocks.js?v=202612161720"></script>
-    <script src="js/data.js?v=202612161720"></script>
-    <script src="js/downloads.js?v=202612161720"></script>
-    <script src="js/changelog.js?v=202612161720"></script>
-    <script src="js/helpers.js?v=202612161720"></script>
-    <script src="js/calendar.js?v=202612161720"></script>
-    <script src="js/icons.js?v=202612161720"></script>
-    <script src="js/calendar-menu.js?v=202612161720"></script>
-    <script src="js/derive.js?v=202612161720"></script>
-    <script src="js/app.js?v=202612161720"></script>
+    <script src="vendor/createDOMBlocks.js?v=202612180730"></script>
+    <script src="js/data.js?v=202612180730"></script>
+    <script src="js/downloads.js?v=202612180730"></script>
+    <script src="js/changelog.js?v=202612180730"></script>
+    <script src="js/helpers.js?v=202612180730"></script>
+    <script src="js/calendar.js?v=202612180730"></script>
+    <script src="js/icons.js?v=202612180730"></script>
+    <script src="js/calendar-menu.js?v=202612180730"></script>
+    <script src="js/derive.js?v=202612180730"></script>
+    <script src="js/app.js?v=202612180730"></script>
 </body>
 </html>

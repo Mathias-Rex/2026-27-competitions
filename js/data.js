@@ -432,3 +432,36 @@ const competitions = [
         ]
     }
 ];
+
+// =========================================================================
+// 3. EREDMÉNYEK (az oldal „Eredmények” szekciója, a legfrissebb elöl)
+// =========================================================================
+// rows: helyezés, csapat, a részpontszámok (a columns sorrendjében) és az összpontszám.
+// A saját csapatainkat a versenyhez tartozó details.ourTeams nevei alapján emeli ki az oldal (kis- és nagybetű nem számít).
+const RESULTS = [
+    {
+        id: 'radnoti-r1',
+        competitionId: 'radnoti',
+        eventId: 'radnoti-4',
+        title: 'I. forduló végeredménye',
+        date: '2026. dec. 18.',
+        image: 'img/results/hackncode1stage.webp',
+        imageFull: 'img/results/hackncode1stage-lg.webp',
+        columns: ['1. rész: teszt', '2. rész: AI játék'],
+        rows: [
+            { place: 1, team: '0xD15EA5ED', scores: [130, 162], total: 292 },
+            { place: 2, team: 'featureNotBug', scores: [140, 144], total: 284 },
+            { place: 3, team: 'Code Trio', scores: [122, 154], total: 276 },
+            { place: 4, team: 'Agyevők', scores: [139, 134], total: 273 },
+            { place: 5, team: 'Dinoszauruszok', scores: [122, 128], total: 250 },
+            { place: 6, team: 'Kartondoboz', scores: [130, 118], total: 248 },
+            { place: 7, team: 'Dinamikus duó', scores: [108, 139], total: 247 },
+            { place: 8, team: 'BitBetyárok', scores: [128, 117], total: 245 },
+            { place: 9, team: 'Demokratikus hörcsögök', scores: [136, 77], total: 213 },
+            { place: 10, team: 'ANKRobo', scores: [136, 76], total: 212 },
+            { place: 11, team: 'Klímakutatók', scores: [135, 0], total: 135 },
+            { place: 12, team: 'Multibyte', scores: [128, 0], total: 128 },
+            { place: 12, team: 'print(Hello, World!)', scores: [128, 0], total: 128 }
+        ]
+    }
+];
