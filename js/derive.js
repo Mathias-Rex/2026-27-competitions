@@ -184,6 +184,50 @@ function workshopProjectCards() {
     }));
 }
 
+/** Egy eredménykártya (js/data.js RESULTS): táblázat a helyezésekkel, a saját csapataink kiemelve. */
+function resultCard(result) {
+    const competition = competitions.find(c => c.id === result.competitionId);
+    const ourTeams = (competition.details.ourTeams || []);
+    const ourTeamOf = name => ourTeams.find(team => team.name.toLowerCase() === name.toLowerCase());
+    const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+    const rows = result.rows.map(row => {
+        const ours = ourTeamOf(row.team);
+        return {
+            key: row.team,
+            cssClass: 'cmp-result-row' + (row.place <= 3 ? ' is-podium is-place-' + row.place : '') + (ours ? ' is-ours' : ''),
+            place: row.place + '.',
+            medal: medals[row.place] || '',
+            team: row.team,
+            isOurs: !!ours,
+            logo: ours && ours.logo ? ours.logo : '',
+            cells: row.scores.map((value, index) => ({ key: 'c' + index, value })),
+            total: row.total
+        };
+    });
+    const highlights = rows.filter(row => row.isOurs).map(row => ({
+        key: row.team,
+        text: `${row.medal ? row.medal + ' ' : ''}${row.team}: ${row.place} hely, ${row.total} pont`
+    }));
+    return {
+        id: result.id,
+        colorStyle: compVars(competition),
+        competitionName: competition.shortName,
+        title: result.title,
+        date: result.date,
+        eventId: result.eventId || '',
+        hasEvent: !!result.eventId,
+        meta: `${result.rows.length} csapat`,
+        hasImage: !!result.image,
+        image: result.image || '',
+        imageFull: result.imageFull || result.image || '',
+        imageCaption: `${competition.shortName}, ${result.title}`,
+        columns: result.columns.map((text, index) => ({ key: 'h' + index, text })),
+        rows,
+        hasHighlights: highlights.length > 0,
+        highlights
+    };
+}
+
 /** A forrás-állapotból számolt, megjelenítésre kész adatok (a YAML ezeket olvassa). */
 function derive(source, previous = {}) {
     const visibleEvents = [];
@@ -200,6 +244,7 @@ function derive(source, previous = {}) {
         listSubtitle: `${filtered.length} megjelenített esemény időrendi sorrendben`,
         selectedEvent: selectedEventDetails(source.selectedId),
         competitionInfos: stable(previous.competitionInfos, activeCompetitions().map(competitionInfo)),
+        results: stable(previous.results, RESULTS.map(resultCard)),
         noEvents: filtered.length === 0,
         noCompetitionInfo: activeCompetitions().length === 0
     };
