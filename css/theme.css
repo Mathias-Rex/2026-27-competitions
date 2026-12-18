@@ -444,3 +444,6 @@ body {
 .cmp-result-row.is-place-3 .is-total { color: var(--place-3-text); }
 .cmp-result-row.is-ours td { font-weight: 800; }
 .cmp-result-row.is-ours td:first-child { box-shadow: inset 4px 0 0 var(--c-color); }
+
+/* A „Letölthető dokumentumok” konténerek (a szekció kártyái és a Workshop projektek doboza) legfeljebb 400 px magasak, a tartalmuk görgethető */
+.cmp-dl-grid .card-body, .cmp-project-docs .cmp-doclist { max-height: 400px; overflow-y: auto; overscroll-behavior: contain; }
