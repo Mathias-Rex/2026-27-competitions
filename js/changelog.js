@@ -13,6 +13,13 @@
  */
 const CHANGELOG = [
     {
+        version: '1.4.3',
+        date: '2026. dec. 24.',
+        items: [
+            'A két workshop helyszínét a NanoworX Kft. biztosította, köszönjük! A cég logója felkerült a workshopok részleteihez és a projektkártyákra.'
+        ]
+    },
+    {
         version: '1.4.2',
         date: '2026. dec. 16.',
         items: [

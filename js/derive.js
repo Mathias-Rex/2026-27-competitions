@@ -128,6 +128,7 @@ function selectedEventDetails(selectedId) {
         description: event.description,
         hasDocuments: !!(event.documents && event.documents.length),
         documents: (event.documents || []).map(documentRow),
+        host: event.host || null,
         hasLink: !!event.linkUrl && !event.linkProtected,
         hasSecretLink: !!event.linkUrl && !!event.linkProtected,
         linkUrl: event.linkUrl || '',
@@ -196,7 +197,8 @@ function workshopProjectCards() {
         gameUrl: project.gameUrl || '',
         eventId: project.eventId,
         dateText: project.date,
-        documents: project.docs.map(documentRow)
+        documents: project.docs.map(documentRow),
+        host: project.host || null
     }));
 }
 
