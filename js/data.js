@@ -43,7 +43,9 @@ const WORKSHOP_HOST = {
     name: 'NanoworX Kft.',
     logo: 'img/nanoworx.jpg',
     url: 'https://nanoworx.hu/',
-    text: 'A workshop helyszínét a NanoworX Kft. biztosította. Köszönjük!'
+    // a mondat a cég neve (link a honlapra) előtt és után
+    textBefore: 'A workshop helyszínét a ',
+    textAfter: ' biztosította. Köszönjük!'
 };
 
 // A workshopokon készülő játékprojektek (az oldal alján, a dokumentumok szekció után jelennek meg)
