@@ -42,8 +42,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- createDOMBlocks (helyi build: vendor/, frissítés: node scripts/sync-domblocks.mjs) és az oldal témája -->
-    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612180800">
-    <link rel="stylesheet" href="css/theme.css?v=202612180800">
+    <link rel="stylesheet" href="vendor/createDOMBlocks.css?v=202612240836">
+    <link rel="stylesheet" href="css/theme.css?v=202612240836">
 </head>
 <body class="cmp-page">
     <div id="app"></div>
@@ -120,6 +120,24 @@ define:
                           aria-label: "Letöltés: ${file.title}"
                           html: $icons.download
 
+  # Köszönet a workshop helyszínét biztosító cégnek (js/data.js WORKSHOP_HOST): logó és szöveg
+  HostThanks:
+    params: [host]
+    body:
+      - if: "${host}"
+        then:
+          - a.cmp-host:
+              href: "${host.url}"
+              target: _blank
+              rel: "noopener noreferrer"
+              children:
+                - img.cmp-host-logo:
+                    src: "${host.logo}"
+                    alt: "${host.name} logója"
+                    width: 56
+                    height: 56
+                - span: "${host.text}"
+
   # Egy esemény részletei: az oldalsó panelben és a felugró ablakban is ez jelenik meg.
   EventDetails:
     params: [event]
@@ -171,6 +189,10 @@ define:
                     - div.cmp-infobox-row:
                         - span: "Helyszín / Forma:"
                         - span: "${event.location}"
+
+                # Köszönet a helyszínért (workshopok)
+                - HostThanks:
+                    host: "${event.host}"
 
                 # Figyelmeztetések
                 - if: "${event.isEndEstimated}"
@@ -835,6 +857,8 @@ ui:
                                         text: "${project.dateText}"
                                         data-event-id: "${project.eventId}"
                                         click: "@openProjectEvent"
+                                - HostThanks:
+                                    host: "${project.host}"
                                 # A dokumentumok doboza a kártya aljára igazodik
                                 - div.cmp-project-docs:
                                     - Title(5).cmp-label: "Letölthető dokumentumok"
@@ -899,15 +923,15 @@ ui:
                 click: "@acceptWhatsNew"
     </script>
 
-    <script src="vendor/createDOMBlocks.js?v=202612180800"></script>
-    <script src="js/data.js?v=202612180800"></script>
-    <script src="js/downloads.js?v=202612180800"></script>
-    <script src="js/changelog.js?v=202612180800"></script>
-    <script src="js/helpers.js?v=202612180800"></script>
-    <script src="js/calendar.js?v=202612180800"></script>
-    <script src="js/icons.js?v=202612180800"></script>
-    <script src="js/calendar-menu.js?v=202612180800"></script>
-    <script src="js/derive.js?v=202612180800"></script>
-    <script src="js/app.js?v=202612180800"></script>
+    <script src="vendor/createDOMBlocks.js?v=202612240836"></script>
+    <script src="js/data.js?v=202612240836"></script>
+    <script src="js/downloads.js?v=202612240836"></script>
+    <script src="js/changelog.js?v=202612240836"></script>
+    <script src="js/helpers.js?v=202612240836"></script>
+    <script src="js/calendar.js?v=202612240836"></script>
+    <script src="js/icons.js?v=202612240836"></script>
+    <script src="js/calendar-menu.js?v=202612240836"></script>
+    <script src="js/derive.js?v=202612240836"></script>
+    <script src="js/app.js?v=202612240836"></script>
 </body>
 </html>

@@ -38,6 +38,14 @@ const WORKSHOP_DOCS = {
     consent: { title: 'Szülői nyilatkozat', desc: 'Hozzájáruló nyilatkozat a workshopon való részvételhez és az online fiókokhoz, adatkezelési tájékoztató.', file: 'downloads/szuloi-nyilatkozat.pdf', size: '116 KB' }
 };
 
+// A workshopok helyszínét biztosító cég: köszönet az esemény részleteinél és a projektkártyákon
+const WORKSHOP_HOST = {
+    name: 'NanoworX Kft.',
+    logo: 'img/nanoworx.jpg',
+    url: 'https://nanoworx.hu/',
+    text: 'A workshop helyszínét a NanoworX Kft. biztosította. Köszönjük!'
+};
+
 // A workshopokon készülő játékprojektek (az oldal alján, a dokumentumok szekció után jelennek meg)
 const WORKSHOP_PROJECTS = [
     {
@@ -49,6 +57,7 @@ const WORKSHOP_PROJECTS = [
         image: 'img/ocean-cat.webp',
         imageFull: 'img/ocean-cat-lg.webp',
         teamInfo: '7. osztály, 3 fős csapat',
+        host: WORKSHOP_HOST,
         eventId: 'radnoti-ws1',
         date: '2026. nov. 28., 9:00–16:00',
         summary: 'Böngészőben futó kalandjáték egy búvármacskáról, aki a hajóról merül le, hogy összegyűjtse az óceán szemetét. A mélyebb területek értékesebb zsákmányt és több veszélyt (cápák, tengeri sünök) rejtenek, az oxigén korlátozza a merülés hosszát. A zsákmányt a hajón pénzre lehet váltani, oxigént tölteni és fejlesztéseket vásárolni. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
@@ -64,6 +73,7 @@ const WORKSHOP_PROJECTS = [
         image: 'img/turnin-green.webp',
         imageFull: 'img/turnin-green-lg.webp',
         teamInfo: '8. osztály, 4 fős csapat',
+        host: WORKSHOP_HOST,
         eventId: 'radnoti-ws2',
         date: '2026. dec. 5., 9:00–16:00',
         summary: 'Böngészőben futó ipari tycoon játék környezetvédelmi dilemmával. A játékos bányákat, erőműveket, finomítókat és gyárakat épít, termelési láncokat fejleszt és eladja a termékeket, közben egyensúlyoz a gazdasági növekedés és a szén-dioxid-kibocsátás között. A tech tree fosszilis, tiszta és nukleáris ágra oszlik, a szennyező épületek mellé gáztisztító tehető. A kibocsátás ködként is megjelenik a pályán, és ha eléri a 20%-ot, vége a játéknak. A gyerekek megtervezték és ellenőrizték a játékot, az AI építette meg.',
@@ -149,6 +159,7 @@ const competitions = [
                 description: 'Tervezett workshop a pályamunka elkészítéséhez, 9:00–16:00. Mindenki hozzon notebookot és okostelefont (ha nincs, jelezzétek, és kikérjük az iskolától), valamint rágcsát, üdítőt és készpénzt az ebédre. Ebédszünet: 12:00–12:30; ha valaki elviszi a gyermeket ebédszünetre, megvárjuk. Előtte otthon érdemes elvégezni a telepítést (kb. 45 perc, lásd az otthoni felkészülési útmutatót), a kitöltött útmutatót és az aláírt szülői nyilatkozatot hozzátok magatokkal.',
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['Code Trio'],
+                host: WORKSHOP_HOST,
                 documents: [WORKSHOP_DOCS.oceanCatManual, WORKSHOP_DOCS.oceanCatSlides, WORKSHOP_DOCS.oceanCat, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
                 linkUrl: 'https://mathias-rex.github.io/ocean-cat/',
                 linkLabel: 'Az elkészült játék (Ocean Cat)',
@@ -167,6 +178,7 @@ const competitions = [
                 description: 'Tervezett workshop a pályamunka elkészítéséhez, 9:00–16:00. Mindenki hozzon notebookot és okostelefont (ha nincs, jelezzétek, és kikérjük az iskolától), valamint rágcsát, üdítőt és készpénzt az ebédre. Ebédszünet: 12:00–12:30; ha valaki elviszi a gyermeket ebédszünetre, megvárjuk. Előtte otthon érdemes elvégezni a telepítést (kb. 45 perc, lásd az otthoni felkészülési útmutatót), a kitöltött útmutatót és az aláírt szülői nyilatkozatot hozzátok magatokkal.',
                 location: 'NanoworX Kft. tárgyaló, Vadász utca 79.',
                 teams: ['0xd15ea5ed'],
+                host: WORKSHOP_HOST,
                 documents: [WORKSHOP_DOCS.turninGreenGuide, WORKSHOP_DOCS.turninGreenSlides, WORKSHOP_DOCS.recycling, WORKSHOP_DOCS.home, WORKSHOP_DOCS.consent],
                 linkUrl: 'https://mathias-rex.github.io/turning-green/',
                 linkLabel: 'A csapat játéka (Turnin’ Green)',
