@@ -13,6 +13,13 @@
  */
 const CHANGELOG = [
     {
+        version: '1.4.4',
+        date: '2026. dec. 24.',
+        items: [
+            'Eredmények: az eredménytábla képe teljes szélességben látszik, a pontszámok táblázata a „Részletek” feliratra kattintva nyílik ki.'
+        ]
+    },
+    {
         version: '1.4.3',
         date: '2026. dec. 24.',
         items: [
