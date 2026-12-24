@@ -331,6 +331,9 @@ body {
 .cmp-project-grid > div > .card { flex: 1; display: flex; flex-direction: column; }
 .cmp-project-grid .card-body { flex: 1; }
 .cmp-project-docs { margin-top: auto; }
+/* A projektleírás fix magas (kb. 6,5 sor, a félbevágott sor jelzi, hogy görgethető), így a két kártya elemei egy vonalban vannak */
+.cmp-project-summary { height: 9.1rem; margin-bottom: 0.75rem; padding-right: 0.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.cmp-project-summary:focus-visible { outline: 2px solid var(--c-color, var(--primary)); outline-offset: 2px; border-radius: 0.25rem; }
 .cmp-project-grid .card-header h3 { font-size: 1rem; font-weight: 800; }
 .cmp-project-team { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
 .cmp-page .btn.cmp-textlink { padding: 0; border: 0; background: none; font-size: inherit; font-weight: 600; color: inherit; text-decoration: underline dotted; cursor: pointer; }
